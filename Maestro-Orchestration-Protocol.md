@@ -38,8 +38,11 @@ Peers with dynamic roles can be have their role on the testing cluster determine
 * Receiver 
 * Sender
 
-
 **Note**:  until the role assignment occurs, a peer with dynamic role allocation capability MUST report its role as 0 (Other). 
+
+**Terminology**
+
+A peer capable of dynamic role assignment is known as a _Maestro Worker_. 
 
 ## Data Exchange
 
@@ -65,37 +68,53 @@ Upon successful connection, the peers MUST subscribe to a collection of topics a
 
 The a Maestro Client, connecting with the purpose of orchestrating the test execution, MUST subscribe to the following topics: 
 
-
-
-* /mpt/maestro: this topic is used to publish replies to requests sent by a peer.
-* /mpt/notifications: this topic is used to publish notifications raised by any peer.
-* /mpt/logs: this topic is used to publish log files as a response to a log request.
-
+| Topic | Description |
+|-------------|----------------------|
+|/mpt/maestro | this topic is used to publish replies to requests sent by a peer|
+|/mpt/notifications | this topic is used to publish notifications raised by any peer|
+|/mpt/logs | this topic is used to publish log files as a response to a log request|
 
 ### Agent peer
-* /mpt/peer: this topic is used by a peer to convey requests applicable to any peer on the test cluster.
-* /mpt/peer/agent: this topic is used by a peer to convey requests applicable to an agent peer.
+
+
+| Topic | Description |
+|-------------|----------------------|
+| /mpt/maestro | this topic is used to publish replies to requests sent by a peer|
+| /mpt/peer/by-role/agent | this topic is used by a peer to convey requests applicable to an agent peer |
 
 ### Inspector Subscriptions
 
-* /mpt/peer: this topic is used by a peer to convey requests applicable to any peer on the test cluster.
-* /mpt/peer/inspector
-
-### Worker peer
-
-* /mpt/peer/worker
+| Topic | Description |
+|-------------|----------------------|
+| /mpt/maestro | this topic is used to publish replies to requests sent by a peer|
+| /mpt/peer/by-role/inspector | this topic is used by a peer to convey requests applicable to an inspector peer |
 
 
 ### Reports Server
-* /mpt/peer/reports-server
 
-# Dynamic topics
+| Topic | Description |
+|-------------|----------------------|
+| /mpt/maestro | this topic is used to publish replies to requests sent by a peer|
+| /mpt/peer/by-role/reports-server | this topic is used by a peer to convey requests applicable to a a reports server peer |
+
+
+### Worker peer
+
+| Topic | Description |
+|-------------|----------------------|
+| /mpt/maestro | this topic is used to publish replies to requests sent by a peer|
+| /mpt/peer/worker | this topic is used by a peer to convey requests applicable to a worker peer |
+
+
+### Dynamic topics
+
+| Topic | Description |
+|-------------|----------------------|
+| /mpt/maestro | this topic is used to publish replies to requests sent by a peer|
+| /mpt/peer/worker | this topic is used by a peer to convey requests applicable to a worker peer |
 
 * /mpt/peer/sender
 * /mpt/peer/receiver
-
-
-
 
 
 When connecting, a maestro peer MUST subscribe to the following topics: 
