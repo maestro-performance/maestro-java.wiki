@@ -25,9 +25,9 @@ The peers on the testing cluster are further divided according to the kind of ac
 Peers with static roles perform one and only one type of activity throughout the lifetime of their execution. The static roles are: 
 
 * Client
-* Inspector
 * Agent
 * Exporter
+* Inspector
 * Reports Server
 
 ### Dynamic Roles
@@ -35,8 +35,9 @@ Peers with static roles perform one and only one type of activity throughout the
 Peers with dynamic roles can be have their role on the testing cluster determined during the execution of the test. The dynamic roles are: 
 
 * Other
-* Sender
 * Receiver 
+* Sender
+
 
 **Note**:  until the role assignment occurs, a peer with dynamic role allocation capability MUST report its role as 0 (Other). 
 
@@ -60,29 +61,32 @@ The peer ID MAY be used, in part or in full, by the test client as part of the t
 
 Upon successful connection, the peers MUST subscribe to a collection of topics according to their role, name and peer ID (unique identification). The subscription to the topics MUST use the MQTT QoS level AT LEAST ONCE.
 
+### Client Subscriptions
+
+The a Maestro Client, connecting with the purpose of orchestrating the test execution, MUST subscribe to the following topics: 
 
 
-**Client**
 
-* /mpt/maestro
-* /mpt/notifications
-* /mpt/logs
+* /mpt/maestro: this topic is used to publish replies to requests sent by a peer.
+* /mpt/notifications: this topic is used to publish notifications raised by any peer.
+* /mpt/logs: this topic is used to publish log files as a response to a log request.
 
-**Peer**
 
-* /mpt/peer
+### Agent peer
+* /mpt/peer: this topic is used by a peer to convey requests applicable to any peer on the test cluster.
+* /mpt/peer/agent: this topic is used by a peer to convey requests applicable to an agent peer.
 
-**Worker peer**
+### Inspector Subscriptions
+
+* /mpt/peer: this topic is used by a peer to convey requests applicable to any peer on the test cluster.
+* /mpt/peer/inspector
+
+### Worker peer
 
 * /mpt/peer/worker
 
-**Inspector peer**
-* /mpt/peer/inspector
 
-**Agent peer**
-* /mpt/peer/agent
-
-**Reports Server**
+### Reports Server
 * /mpt/peer/reports-server
 
 # Dynamic topics
