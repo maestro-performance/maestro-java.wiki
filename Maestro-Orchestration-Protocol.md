@@ -12,23 +12,36 @@ The peers MUST perform an authentication-less connection to any MQTT 3.1.1 compl
 
 The MQTT 3.1.1 compliant message broker used for the purpose of exchanging data between Maestro components is referred as the _Maestro Broker_.
 
-A Maestro-compliant component, connected to the Maestro Broker, is referred to as a _Maestro Peer_ (or simply "_peer_").
+A Maestro-compliant component, connected to the Maestro Broker, is referred to as a _Maestro Peer_ (or simply _peer_).
 
-The set of Maestro Peers connected to the same Maestro Broker is collectively described as _Maestro Cluster_ or _Maestro Test Cluster_.
-
-## Standard topics
-
-Upon connection, the peers MUST subscribe to the following topics according to their role on the testing cluster.
+The set of Maestro Peers connected to the same Maestro Broker is collectively described as _Testing Cluster_ or _Maestro Test Cluster_.
 
 ### Roles
 
-Nodes on the testing cluster are assigned a static or a dynamic role. The role determine what kind of activity they will execute during the test. 
+The peers on the testing cluster are further divided according to the kind of activity they will execute during the test. This is defined as their _role_ on the testing cluster. The assignment of roles for the peers can be dynamic or static. 
 
 **Static Roles**
 
-**Static Roles**
+Peers with static roles perform one and only one type of activity throughout the lifetime of their execution. The static roles are: 
 
- The roles supported for the current protocol version are: client, worker (sender / receiver), inspector, agent, exporter and reports server. 
+* Client
+* Inspector
+* Agent
+* Exporter
+* Reports Server
+
+**Dynamic Roles**
+
+Peers with dynamic roles can be have their role on the testing cluster determined during the execution of the test. The dynamic roles are: 
+
+* Sender
+* Receiver  
+
+## Standard topics
+
+Upon connection, the peers MUST subscribe to a collection of topics according to their role on the testing cluster.
+
+
 
 **Client**
 
