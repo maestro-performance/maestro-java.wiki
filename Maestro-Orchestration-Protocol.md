@@ -48,11 +48,17 @@ The data exchange between peers on the testing cluster is performed using a set 
 
 The peer name is used as a friendly identification of the peer on the test cluster. Maestro peers MUST set a name prior to the connection to the Maestro broker. The peer name MUST be static and MUST NOT change during the lifetime of the connection of the peer with the Maestro Broker.
 
-The peer name MAY be used, in part or in full, by the test client as part of the test orchestration logic. 
+The peer name MAY be used, in part or in full, by the test client as part of the test orchestration logic. The peer name SHOULD be be unique.
 
-### Subscription
+### Unique Peer Identification
 
-Upon successful connection, the peers MUST subscribe to a collection of topics according to their role on the testing cluster.
+The unique peer identification (or simply, _peer id_) is cluster-wide unique ID that identifies the peer in the test cluster. The peer ID MUST be unique within the test cluster. The peer ID MUST be static and MUST NOT change during the lifetime of the connection of the peer with the Maestro Broker.
+
+The peer ID MAY be used, in part or in full, by the test client as part of the test orchestration logic. 
+
+## Subscription
+
+Upon successful connection, the peers MUST subscribe to a collection of topics according to their role, name and peer ID (unique identification). The subscription to the topics MUST use the MQTT QoS level AT LEAST ONCE.
 
 
 
@@ -84,7 +90,7 @@ Upon successful connection, the peers MUST subscribe to a collection of topics a
 * /mpt/peer/sender
 * /mpt/peer/receiver
 
-The QoS for the subscription MUST be AT LEAST ONCE. 
+
 
 
 
