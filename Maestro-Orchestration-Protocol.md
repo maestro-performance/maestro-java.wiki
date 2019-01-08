@@ -6,30 +6,57 @@ The current version of the protocol is 1.1.0 and is the version used for Maestro
 
 # Establishing the connection
 
-The peers MUST perform an authentication-less connection to any MQTT 3.1.1 compliant message broker.
+The peers MUST perform an authentication-less connection to any MQTT 3.1.1 compliant message broker. 
+
+**Terminology**
+
+The MQTT 3.1.1 compliant message broker used for the purpose of exchanging data between Maestro components is referred as the Maestro Broker.
+
+A Maestro-compliant component, connected to the Maestro Broker, is referred to as a Maestro Peer (or simply "peer").
+
+The set of Maestro Peers connected to the same Maestro Broker is collectively described as Maestro Cluster or Maestro Test Cluster.
 
 ## Standard topics
 
-Upon connection, the peers MUST subscribe to the following topics according to their role. 
+Upon connection, the peers MUST subscribe to the following topics according to their role on the testing cluster.
 
-Client:
+### Roles
+
+Nodes on the testing cluster are assigned a static or a dynamic role. The role determine what kind of activity they will execute during the test. 
+
+**Static Roles**
+
+**Static Roles**
+
+ The roles supported for the current protocol version are: client, worker (sender / receiver), inspector, agent, exporter and reports server. 
+
+**Client**
 
 * /mpt/maestro
-* /mpt/peer
+* /mpt/notifications
 * /mpt/logs
 
+**Peer**
 
-* /mpt/notifications
+* /mpt/peer
+
+**Worker peer**
+
 * /mpt/peer/worker
-* /mpt/peer/sender
-* /mpt/peer/receiver
+
+**Inspector peer**
 * /mpt/peer/inspector
+
+**Agent peer**
 * /mpt/peer/agent
+
+**Reports Server**
 * /mpt/peer/reports-server
 
 # Dynamic topics
 
-
+* /mpt/peer/sender
+* /mpt/peer/receiver
 
 The QoS for the subscription MUST be AT LEAST ONCE. 
 
