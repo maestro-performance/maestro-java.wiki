@@ -6,7 +6,7 @@ The current version of the protocol is 1.1.0 and is the version used for Maestro
 
 # Establishing the connection
 
-The peers MUST perform an authentication-less connection to any MQTT 3.1.1 compliant message broker. 
+The peers MUST perform an authentication-less connection to a MQTT 3.1.1 compliant message broker. 
 
 **Terminology**
 
@@ -16,11 +16,11 @@ A Maestro-compliant component, connected to the Maestro Broker, is referred to a
 
 The set of Maestro Peers connected to the same Maestro Broker is collectively described as _Testing Cluster_ or _Maestro Test Cluster_.
 
-### Roles
+## Roles
 
 The peers on the testing cluster are further divided according to the kind of activity they will execute during the test. This is defined as their _role_ on the testing cluster. The assignment of roles for the peers can be dynamic or static. 
 
-**Static Roles**
+### Static Roles
 
 Peers with static roles perform one and only one type of activity throughout the lifetime of their execution. The static roles are: 
 
@@ -30,7 +30,7 @@ Peers with static roles perform one and only one type of activity throughout the
 * Exporter
 * Reports Server
 
-**Dynamic Roles**
+### Dynamic Roles
 
 Peers with dynamic roles can be have their role on the testing cluster determined during the execution of the test. The dynamic roles are: 
 
@@ -40,10 +40,19 @@ Peers with dynamic roles can be have their role on the testing cluster determine
 
 **Note**:  until the role assignment occurs, a peer with dynamic role allocation capability MUST report its role as 0 (Other). 
 
+## Data Exchange
 
-## Standard topics
+The data exchange between peers on the testing cluster is performed using a set of predefined topics. The topics to which a peer connects to is determined by their role, name and unique identification generated prior to or at the moment of the connection. 
 
-Upon connection, the peers MUST subscribe to a collection of topics according to their role on the testing cluster.
+### Peer Name
+
+The peer name is used as a friendly identification of the peer on the test cluster. Maestro peers MUST set a name prior to the connection to the Maestro broker. The peer name MUST be static and MUST NOT change during the lifetime of the connection of the peer with the Maestro Broker.
+
+The peer name MAY be used, in part or in full, by the test client as part of the test orchestration logic. 
+
+### Subscription
+
+Upon successful connection, the peers MUST subscribe to a collection of topics according to their role on the testing cluster.
 
 
 
