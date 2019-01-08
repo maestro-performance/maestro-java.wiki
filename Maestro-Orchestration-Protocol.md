@@ -10,11 +10,11 @@ The peers MUST perform an authentication-less connection to any MQTT 3.1.1 compl
 
 **Terminology**
 
-The MQTT 3.1.1 compliant message broker used for the purpose of exchanging data between Maestro components is referred as the **Maestro Broker**.
+The MQTT 3.1.1 compliant message broker used for the purpose of exchanging data between Maestro components is referred as the _Maestro Broker_.
 
-A Maestro-compliant component, connected to the Maestro Broker, is referred to as a **Maestro Peer** (or simply "peer").
+A Maestro-compliant component, connected to the Maestro Broker, is referred to as a _Maestro Peer_ (or simply "_peer_").
 
-The set of Maestro Peers connected to the same Maestro Broker is collectively described as **Maestro Cluster** or _**Maestro Test Cluster**_.
+The set of Maestro Peers connected to the same Maestro Broker is collectively described as _Maestro Cluster_ or _Maestro Test Cluster_.
 
 ## Standard topics
 
