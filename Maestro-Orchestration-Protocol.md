@@ -34,8 +34,12 @@ Peers with static roles perform one and only one type of activity throughout the
 
 Peers with dynamic roles can be have their role on the testing cluster determined during the execution of the test. The dynamic roles are: 
 
+* Other
 * Sender
-* Receiver  
+* Receiver 
+
+**Note**:  until the role assignment occurs, a peer with dynamic role allocation capability MUST report its role as 0 (Other). 
+
 
 ## Standard topics
 
