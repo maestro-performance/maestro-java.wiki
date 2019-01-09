@@ -70,40 +70,39 @@ The a Maestro Client, connecting with the purpose of orchestrating the test exec
 
 | Topic | Description |
 |-------------|----------------------|
-|/mpt/maestro | this topic is used to publish replies to requests sent by a peer|
-|/mpt/notifications | this topic is used to publish notifications raised by any peer|
-|/mpt/logs | this topic is used to publish log files as a response to a log request|
+| `/mpt/maestro` | this topic is used to publish replies to requests sent by a peer|
+| `/mpt/notifications` | this topic is used to publish notifications raised by any peer|
+| `/mpt/logs` | this topic is used to publish log files as a response to a log request|
 
 ### Agent peer
 
 
 | Topic | Description |
 |-------------|----------------------|
-| /mpt/maestro | this topic is used to publish replies to requests sent by a peer|
-| /mpt/peer/by-role/agent | this topic is used by a peer to convey requests applicable to an agent peer |
+| `/mpt/maestro` | this topic is used to publish replies to requests sent by a peer|
+| `/mpt/peer/by-role/agent` | this topic is used by a peer to convey requests applicable to an agent peer |
 
 ### Inspector Subscriptions
 
 | Topic | Description |
 |-------------|----------------------|
-| /mpt/maestro | this topic is used to publish replies to requests sent by a peer|
-| /mpt/peer/by-role/inspector | this topic is used by a peer to convey requests applicable to an inspector peer |
-
+| `/mpt/maestro` | this topic is used to publish replies to requests sent by a peer|
+| `/mpt/peer/by-role/inspector` | this topic is used by a peer to convey requests applicable to an inspector peer |
 
 ### Reports Server
 
 | Topic | Description |
 |-------------|----------------------|
-| /mpt/maestro | this topic is used to publish replies to requests sent by a peer|
-| /mpt/peer/by-role/reports-server | this topic is used by a peer to convey requests applicable to a a reports server peer |
+| `/mpt/maestro` | this topic is used to publish replies to requests sent by a peer|
+| `/mpt/peer/by-role/reports-server` | this topic is used by a peer to convey requests applicable to a a reports server peer |
 
 
 ### Worker peer
 
 | Topic | Description |
 |-------------|----------------------|
-| /mpt/maestro | this topic is used to publish replies to requests sent by a peer|
-| /mpt/peer/worker | this topic is used by a peer to convey requests applicable to a worker peer |
+| `/mpt/maestro` | this topic is used to publish replies to requests sent by a peer|
+| `/mpt/peer/worker` | this topic is used by a peer to convey requests applicable to a worker peer |
 
 
 ### Dynamic topics
@@ -117,30 +116,26 @@ Certain events in the lifetime of a peer can cause a new subscription to require
 | `/mpt/peer/by-role/${role}` | Sender or Receiver | transient subscription for Workers peers upon role assignment |
 | `/mpt/peer/by-group/${group}` | All | transient subscription for Workers peers upon group assignment (reserved for future protocol versions |
 
-# Structure
+# Maestro Protocol
 
+## Basic Details
 
-
-Maestro Protocol:
-----
-
-**Basic Details**
-
-The Maestro protocol is a binary protocol implemented on top of [msgpack](https://msgpack.org/). 
+The Maestro protocol is a binary protocol implemented on top of [msgpack](https://msgpack.org/) API version 1.0. 
 The [MQTT](http://docs.oasis-open.org/mqtt/mqtt/v3.1.1/csprd02/mqtt-v3.1.1-csprd02.html) messaging 
-protocol, version 3.1.1, is used to exchange data between the testing nodes. The 
-[HTTP](https://www.w3.org/Protocols/HTTP/1.1/rfc2616bis/draft-lafon-rfc2616bis-03.html) protocol, 
-version 1.1, is used by the data-server to serve the testing data. 
+protocol, version 3.1.1, is used to exchange data between the testing nodes. 
 
-The messages exchanged between the peers of the testing cluster, via MQTT, are called notes. 
+**Terminology**
 
-**Format**
+The messages exchanged between the peers of the testing cluster are called _notes_. 
 
-The format of the nodes is: 
+## Notes Format
 
+The notes consists of four sections: type, command, correlation information and payload.
 
-| Type | Command | Payload |
-|------|---------|---------|
+| Type | Command | Correlation | Payload |
+|------|---------|-------------|---------|
+
+The type, command and correlation information compose the header of the note. 
 
 
 **Type**
