@@ -148,13 +148,11 @@ Type is a short integer that identifies the purpose of the note. It MUST be pres
 
 Obs.: the values in parenthesis represent the numeric value of the type. 
 
-**Command**
+## Command
 
-Identifies the action to be executed or, in some cases, that was executed. There are, 
-currently, 17 commands. The command is represented by a long integer. 
+The command is a long integer that identifies the action to being requested or being replied to. It MUST be present on all notes. 
 
-Some commands are only applicable to some note types. Also, some commands are only 
-applicable to some node types. The commands available are: 
+The accepted commands are listed below, along with the numeric value that represent them:
 
 * MAESTRO_NOTE_START_RECEIVER (0)
 * MAESTRO_NOTE_STOP_RECEIVER (1)
@@ -174,8 +172,7 @@ applicable to some node types. The commands available are:
 * MAESTRO_NOTE_NOTIFY_FAIL (15)
 * MAESTRO_NOTE_NOTIFY_SUCCESS (16) 
 
-
-Obs.: the values in parenthesis represent the numeric value of the command.
+Some commands are only valid on the context of some note types. Additionally, some commands are only applicable to certain peer roles. The constraints for each command is documented in greater detail further in the specification.
 
 **Payload**
 
