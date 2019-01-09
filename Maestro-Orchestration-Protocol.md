@@ -172,8 +172,8 @@ The accepted commands are listed below, along with the numeric value that repres
 * Protocol Error (12)
 * Internal Error (13)
 * Abnormal Disconnect (14)
-* NOTIFY FAIL (15)
-* NOTIFY SUCCESS (16) 
+* Notify Fail (15)
+* Notify Success (16) 
 * GET (17)
 * START AGENT (18)
 * STOP AGENT (19)
@@ -277,6 +277,39 @@ This note MAY be sent by a peer as a notification that its connection was termin
 The description of the payload fields are: 
 
 * Message: an arbitrary length string that describes the condition.
+
+## Note: Notify Fail
+
+* Command value: 15
+
+### Request
+
+An notify fail request note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+### Response
+
+An notify fail response note is invalid and MUST be replied with a protocol error response  by a receiving peer or MAY be discarded by a client peer.
+
+### Notification
+
+This note MAY be sent by a peer as a notification that the test terminated unsuccessfully. The payload of the notify fail note consists of the following fields: test, message. Upon receiving a notify fail message, a receiving peer MUST terminate the test execution.
+
+| Test Number | Test Iteration | Test Name | Test Script Name | Test Description | Test Comments | Message |
+|-------------|----------------|-----------|------------------|------------------|---------------|---------|
+
+
+
+**Notify: MAESTRO_NOTE_NOTIFY_SUCCESS**
+ 
+This note is issued by any node when the test completed successfully.
+ 
+ * Value: 16
+ * Payload: yes.
+ 
+ | Message |
+ |---------|
+ 
+ * Message: the success message (if any).
 
 
 
@@ -405,16 +438,6 @@ This note is issued by a controller to the any node to request the current perfo
 * Response: the peers respond to this note by sending a ```MAESTRO_NOTE_STATS``` reply if the requested was
 successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
 
-**Request: MAESTRO_NOTE_HALT**
-
-
-This note is issued by a controller to the any node to request them to stop and exit cleanly.
-
-* Value: 9
-* Payload: no.
-* Response: the peers respond to this note by sending a ```MAESTRO_NOTE_OK``` reply if the requested was
-successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
-
 **Request: MAESTRO_NOTE_PING**
 
 
@@ -439,6 +462,30 @@ successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
 * ID: the ID, represented as a UUID, of the node. 
 * Name: the name of the node in the format ```test_node_type@FQDN```
 * Body: the response body
+
+**Response: MAESTRO_NOTE_PING**
+
+This note is sent by the peers as a response to a ```MAESTRO_NOTE_PING``` request.
+
+* Value: 10
+* Payload: yes (see below)
+
+| Elapsed |
+|---------|
+
+* Elapsed: the elapsed time, in milliseconds, between the request and receiving it on the peer. 
+
+**Request: MAESTRO_NOTE_HALT**
+
+
+This note is issued by a controller to the any node to request them to stop and exit cleanly.
+
+* Value: 9
+* Payload: no.
+* Response: the peers respond to this note by sending a ```MAESTRO_NOTE_OK``` reply if the requested was
+successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
+
+
 
 
 
@@ -474,44 +521,11 @@ Perf Data Format:
 
 Note: unstable interface which may change in the future.
 
-**Response: MAESTRO_NOTE_PING**
-
-This note is sent by the peers as a response to a ```MAESTRO_NOTE_PING``` request.
-
-* Value: 10
-* Payload: yes (see below)
-
-| Elapsed |
-|---------|
-
-* Elapsed: the elapsed time, in milliseconds, between the request and receiving it on the peer. 
 
 
 
-**Notify: MAESTRO_NOTE_NOTIFY_FAIL**
-
-This note is issued by any node when the test failed.
-
-* Value: 15
-* Payload: yes.
-
-| Message |
-|---------|
-
-* Message: the error message for the failure
 
 
-**Notify: MAESTRO_NOTE_NOTIFY_SUCCESS**
- 
-This note is issued by any node when the test completed successfully.
- 
- * Value: 16
- * Payload: yes.
- 
- | Message |
- |---------|
- 
- * Message: the success message (if any).
  
 Maestro Topics
 ----
