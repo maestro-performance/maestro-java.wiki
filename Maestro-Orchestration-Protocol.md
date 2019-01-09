@@ -135,16 +135,16 @@ The notes consists of four sections: type, command, correlation information and 
 | Type | Command | Correlation | Payload |
 |------|---------|-------------|---------|
 
-The type, command and correlation information compose the header of the note. 
+The type, command and correlation information compose the _header_ of the note. The fields composing the header MUST be present on all notes. 
 
+## Type 
 
-**Type**
+Type is a short integer that identifies the purpose of the note. It MUST be present on all messages. The values MUST be one of:
 
-Type is a short integer that identifies the purpose of the note:
-
-* Request (0): a note sent by a controller node to the test peers.
-* Response (1): a note sent by a testing peer as a response for a request. 
-* Notification (2): a note sent by a testing peer as a reaction to an event.  
+* Request (0): a note published by a peer to convey a request.
+* Response (1): a note published by a peer as a response for a request note.
+* Notification (2): an asynchronous note published by a peer to notify other peers that a certain event has occurred.
+* Data (3): a note published by a peer to carry data as a response for a request for data.
 
 Obs.: the values in parenthesis represent the numeric value of the type. 
 
