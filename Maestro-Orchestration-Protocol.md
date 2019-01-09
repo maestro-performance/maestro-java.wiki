@@ -156,39 +156,39 @@ Some commands are only valid on the context of some note types. Additionally, so
 
 The accepted commands are listed below, along with the numeric value that represent them:
 
-* MAESTRO_NOTE_START_WORKER (0)
-* MAESTRO_NOTE_STOP_WORKER (1)
-* MAESTRO_NOTE_START_TEST (2)
-* MAESTRO_NOTE_STOP_TEST (3)
-* MAESTRO_NOTE_START_INSPECTOR (4)
-* MAESTRO_NOTE_STOP_INSPECTOR (5)
-* MAESTRO_NOTE_SET (7)
-* MAESTRO_NOTE_STATS (8)
-* MAESTRO_NOTE_HALT (9)
-* MAESTRO_NOTE_PING (10)
-* MAESTRO_NOTE_OK (11)
-* MAESTRO_NOTE_PROTOCOL_ERROR (12)
-* MAESTRO_NOTE_INTERNAL_ERROR (13)
-* MAESTRO_NOTE_ABNORMAL_DISCONNECT (14)
-* MAESTRO_NOTE_NOTIFY_FAIL (15)
-* MAESTRO_NOTE_NOTIFY_SUCCESS (16) 
-* MAESTRO_NOTE_GET (17)
-* MAESTRO_NOTE_START_AGENT (18)
-* MAESTRO_NOTE_STOP_AGENT (19)
-* MAESTRO_NOTE_AGENT_SOURCE (21)
-* MAESTRO_NOTE_USER_COMMAND_1 (30)
-* MAESTRO_NOTE_LOG (40)
-* MAESTRO_NOTE_DRAIN (41)
-* MAESTRO_NOTE_NOTIFY_DRAIN_COMPLETE(42)
-* MAESTRO_NOTE_GROUP_JOIN (50)
-* MAESTRO_NOTE_GROUP_LEAVE (51)
-* MAESTRO_NOTE_ROLE_ASSIGN (60)
-* MAESTRO_NOTE_ROLE_UNASSIGN (61)
-* MAESTRO_NOTE_NOTIFY_TEST_STARTED (70)
+* START WORKER (0)
+* STOP WORKER (1)
+* START TEST (2)
+* STOP TEST (3)
+* START INSPECTOR (4)
+* STOP INSPECTOR (5)
+* SET (7)
+* STATS (8)
+* HALT (9)
+* PING (10)
+* OK (11)
+* Protocol Error (12)
+* INTERNAL ERROR (13)
+* ABNORMAL DISCONNECT (14)
+* NOTIFY FAIL (15)
+* NOTIFY SUCCESS (16) 
+* GET (17)
+* START AGENT (18)
+* STOP AGENT (19)
+* AGENT SOURCE (21)
+* USER COMMAND 1 (30)
+* LOG (40)
+* DRAIN (41)
+* NOTIFY DRAIN COMPLETE(42)
+* GROUP JOIN (50)
+* GROUP LEAVE (51)
+* ROLE ASSIGN (60)
+* ROLE UNASSIGN (61)
+* NOTIFY TEST STARTED (70)
 
 The following command(s) was(were) used in the past but are not supported in the current version of the protocol:
 
-* MAESTRO_NOTE_FLUSH(6)
+* FLUSH (6)
 
 When receiving a request for a command that is not supported for the protocol version, a peer MUST reply with an internal error:
 
@@ -207,10 +207,52 @@ The correlation information carries content that allow notes to be correlated to
 
 The payload is the data carried by the note as part of its command. The payload varies according to the note type and command value. The payload is documented separately for each command.
 
+## Note: Protocol Error
 
-**Request: MAESTRO_NOTE_START_RECEIVER** 
+* Command value: 12
 
-This note is issued by a controller to the receiver node to request it to start receiving data. 
+### Request
+
+A protocol error request note is invalid and MUST be replied with a protocol error response.
+
+### Response
+
+This note is published by a peer as a response to an invalid or malformed note. This note MUST NOT contain a payload.
+
+## Note: Internal Error
+
+* Command value: 13
+
+### Request
+
+An internal error request note is invalid and MUST be replied with a protocol error response.
+
+### Response
+
+This note is published by a peer as a response to when failing to comply with a request. The Internal Error note MUST contain a payload that consists of the following fields: error code and error message.
+
+| Error Code | Error Message |
+|------------|---------------|
+
+The description of the payload fields are: 
+
+* Error code: a integer value representing the error code. Accepted values are: 
+  * Unspecified (0): represents an unspecified error condition.
+  * Try Again (1): represents a temporary error condition and the requesting peer should try again after some time.
+* Error message: an arbitrary length string that describes the error condition.
+
+
+**Response: MAESTRO_NOTE_OK**
+
+This note is a generic response when the node complies with a request
+
+* Value: 11
+* Payload: no.
+
+
+## START WORKER
+
+This note is issued by a peer to request it to start receiving data. 
 
 * Value: 0
 * Payload: none
@@ -369,27 +411,7 @@ successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
 * Body: the response body
 
 
-**Response: MAESTRO_NOTE_PROTOCOL_ERROR**
 
-This note is issued by any node whenever the protocol is malformed.
-
-* Value: 12
-* Payload: no.
-
-**Response: MAESTRO_NOTE_INTERNAL_ERROR**
-
-This note is issued by any node when it is unable to comply with a request.
-
-* Value: 13
-* Payload: no.
-
-
-**Response: MAESTRO_NOTE_OK**
-
-This note is a generic response when the node complies with a request
-
-* Value: 11
-* Payload: no.
 
 **Response: MAESTRO_NOTE_STATS**
 
