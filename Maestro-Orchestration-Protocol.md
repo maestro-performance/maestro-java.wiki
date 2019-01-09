@@ -323,21 +323,29 @@ This note MAY be sent by a peer as a notification that the test terminated unsuc
 |------|---------|
 
 * Test: please refer to the test data type documented previously.
-* Message: message.
+* Message: an arbitrary length string describing the failure condition and that could be used to convey the reason the test failed.
 
-**Notify: MAESTRO_NOTE_NOTIFY_SUCCESS**
- 
-This note is issued by any node when the test completed successfully.
- 
- * Value: 16
- * Payload: yes.
- 
- | Message |
- |---------|
- 
- * Message: the success message (if any).
+# Note: Notify Success
 
+* Command value: 16
 
+### Request
+
+An notify success request note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+### Response
+
+An notify success response note is invalid and MUST be replied with a protocol error response  by a receiving peer or MAY be discarded by a client peer.
+
+### Notification
+
+This note MAY be sent by a peer as a notification that the test terminated successfully. The payload of the notify success note consists of the following fields: test, message. Upon receiving a notify success message, a receiving peer MUST terminate the test execution.
+
+| Test | Message |
+|------|---------|
+
+* Test: please refer to the test data type documented previously.
+* Message: an arbitrary length string describing the success condition.
 
 ## START WORKER
 
