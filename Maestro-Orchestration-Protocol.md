@@ -205,7 +205,7 @@ The correlation information carries content that allow notes to be correlated to
 
 ## Payload
 
-The data carried by the note as part of its command.
+The payload is the data carried by the note as part of its command. The payload varies according to the note type and command value. The payload is documented separately for each command.
 
 
 **Request: MAESTRO_NOTE_START_RECEIVER** 
