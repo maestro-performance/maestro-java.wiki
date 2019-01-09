@@ -209,6 +209,31 @@ The correlation information carries content that allow notes to be correlated to
 
 The payload is the data carried by the note as part of its command. The payload varies according to the note type and command value. The payload is documented separately for each command.
 
+## Common Data Types
+
+### Test
+
+The test data type is used on some of the notes to carry test-specific information. The test data type consists of the following fields: test number, test iteration, test name, test script name and test details.
+
+| Test Number | Test Iteration | Test Name | Test Script Name | Test Details |
+|-------------|----------------|-----------|------------------|--------------|
+
+* Test number: carries the test number requested by a client and/or the test number associated with the note carrying the test data. The values are either: an arbitrary integer equal to or greater than zero for an specific test number; -1 to use, represent or refer to the next available test number or ID; or -2 to reuse, represent or refer to the last recorded test.
+* Test iteration: carries the test iteration requested by a client and/or the test iteration associated with the note carrying the test data. The values are either: an arbitrary integer equal to or greater than zero for an specific test iteration; -1 to use, represent or refer to the next available test iteration or ID; or -2 to reuse, represent or refer to the last recorded test iteration.
+* Test name: carries an arbitrary length string that names the test. 
+* Test script name: carries an arbitrary length string that matches the test script being run.
+* Test details: a test detail data type.
+
+### Test Details
+
+The test data type is used along with the test data type to carry additional details about the test. The test details data type consists of the following fields: test description and test comments.
+
+| Test Description | Test Comments |
+|------------------|---------------|
+
+* Test description: an arbitrary length string that can be used to describe the test.
+* Test comment: an arbitrary length string that can contains a comment about the test data type containing the test details structure.
+
 ## Note: Protocol Error
 
 * Command value: 12
@@ -294,10 +319,11 @@ An notify fail response note is invalid and MUST be replied with a protocol erro
 
 This note MAY be sent by a peer as a notification that the test terminated unsuccessfully. The payload of the notify fail note consists of the following fields: test, message. Upon receiving a notify fail message, a receiving peer MUST terminate the test execution.
 
-| Test Number | Test Iteration | Test Name | Test Script Name | Test Description | Test Comments | Message |
-|-------------|----------------|-----------|------------------|------------------|---------------|---------|
+| Test | Message |
+|------|---------|
 
-
+* Test: please refer to the test data type documented previously.
+* Message: message.
 
 **Notify: MAESTRO_NOTE_NOTIFY_SUCCESS**
  
