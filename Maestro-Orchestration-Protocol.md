@@ -108,22 +108,16 @@ The a Maestro Client, connecting with the purpose of orchestrating the test exec
 
 ### Dynamic topics
 
-| Topic | Description |
-|-------------|----------------------|
-| /mpt/maestro | this topic is used to publish replies to requests sent by a peer|
-| /mpt/peer/worker | this topic is used by a peer to convey requests applicable to a worker peer |
+Certain events in the lifetime of a peer can cause a new subscription to required. Subscriptions whose address cannot be determined before the peer connects to the Maestro broker are said to be dynamic. 
 
-* /mpt/peer/sender
-* /mpt/peer/receiver
+| Topic | Applicable Roles | Description |
+|-------------|---------|----------------------|
+| `/mpt/peer/by-id/${id}` | All | this topic is used by a peer to convey requests applicable to an specific peer identified by its ID|
+| `/mpt/peer/by-name/${name}` | All | this topic is used by a peer to convey requests applicable to an specific peer identified by its name |
+| `/mpt/peer/by-role/${role}` | Sender or Receiver | transient subscription for Workers peers upon role assignment |
+| `/mpt/peer/by-group/${group}` | All | transient subscription for Workers peers upon group assignment (reserved for future protocol versions |
 
-
-When connecting, a maestro peer MUST subscribe to the following topics: 
-
-/mpt/peer 
-/mpt/peer/id
-
-
-Structure
+# Structure
 
 
 
