@@ -192,9 +192,18 @@ The following command(s) was(were) used in the past but are not supported in the
 
 When receiving a request for a command that is not supported for the protocol version, a peer MUST reply with an internal error:
 
-## Command
+## Correlation Information 
 
-**Payload**
+The correlation information carries content that allow notes to be correlated to each other. The contents of the correlation information field allow a response to be related to a request. The correlation information consists of two fields: correlation ID and message ID.
+
+
+| Correlation ID | Message Id |
+|----------------|------------|
+
+* Correlation ID: an arbitrary length, randomly generated, string. Typically, this SHOULD be the string representation a randomly generated [https://tools.ietf.org/html/rfc4122](UUID). 
+* Message ID: This field is reserved for future use and implementations of the current protocol MUST NOT consider it when correlating messages. The field MUST be present on the notes and implementations of the current protocol version MAY use any string value for this field.
+
+## Payload
 
 The data carried by the note as part of its command.
 
