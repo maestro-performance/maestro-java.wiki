@@ -152,15 +152,16 @@ Obs.: the values in parenthesis represent the numeric value of the type.
 
 The command is a long integer that identifies the action to being requested or being replied to. It MUST be present on all notes. 
 
+Some commands are only valid on the context of some note types. Additionally, some commands are only applicable to certain peer roles. The constraints for each command is documented in greater detail further in the specification.
+
 The accepted commands are listed below, along with the numeric value that represent them:
 
-* MAESTRO_NOTE_START_RECEIVER (0)
-* MAESTRO_NOTE_STOP_RECEIVER (1)
-* MAESTRO_NOTE_START_SENDER (2)
-* MAESTRO_NOTE_STOP_SENDER (3)
+* MAESTRO_NOTE_START_WORKER (0)
+* MAESTRO_NOTE_STOP_WORKER (1)
+* MAESTRO_NOTE_START_TEST (2)
+* MAESTRO_NOTE_STOP_TEST (3)
 * MAESTRO_NOTE_START_INSPECTOR (4)
 * MAESTRO_NOTE_STOP_INSPECTOR (5)
-* MAESTRO_NOTE_FLUSH (6)
 * MAESTRO_NOTE_SET (7)
 * MAESTRO_NOTE_STATS (8)
 * MAESTRO_NOTE_HALT (9)
@@ -171,8 +172,27 @@ The accepted commands are listed below, along with the numeric value that repres
 * MAESTRO_NOTE_ABNORMAL_DISCONNECT (14)
 * MAESTRO_NOTE_NOTIFY_FAIL (15)
 * MAESTRO_NOTE_NOTIFY_SUCCESS (16) 
+* MAESTRO_NOTE_GET (17)
+* MAESTRO_NOTE_START_AGENT (18)
+* MAESTRO_NOTE_STOP_AGENT (19)
+* MAESTRO_NOTE_AGENT_SOURCE (21)
+* MAESTRO_NOTE_USER_COMMAND_1 (30)
+* MAESTRO_NOTE_LOG (40)
+* MAESTRO_NOTE_DRAIN (41)
+* MAESTRO_NOTE_NOTIFY_DRAIN_COMPLETE(42)
+* MAESTRO_NOTE_GROUP_JOIN (50)
+* MAESTRO_NOTE_GROUP_LEAVE (51)
+* MAESTRO_NOTE_ROLE_ASSIGN (60)
+* MAESTRO_NOTE_ROLE_UNASSIGN (61)
+* MAESTRO_NOTE_NOTIFY_TEST_STARTED (70)
 
-Some commands are only valid on the context of some note types. Additionally, some commands are only applicable to certain peer roles. The constraints for each command is documented in greater detail further in the specification.
+The following command(s) was(were) used in the past but are not supported in the current version of the protocol:
+
+* MAESTRO_NOTE_FLUSH(6)
+
+When receiving a request for a command that is not supported for the protocol version, a peer MUST reply with an internal error:
+
+## Command
 
 **Payload**
 
