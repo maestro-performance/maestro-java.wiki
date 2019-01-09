@@ -30,6 +30,8 @@ Peers with static roles perform one and only one type of activity throughout the
 * Inspector
 * Reports Server
 
+**Notes**: The client is a special type of peer that is responsible for orchestrating the test work. The reports server is a special type of peer that collects the test reports once the test is completed.
+
 ### Dynamic Roles
 
 Peers with dynamic roles can be have their role on the testing cluster determined during the execution of the test. The dynamic roles are: 
@@ -42,7 +44,7 @@ Peers with dynamic roles can be have their role on the testing cluster determine
 
 **Terminology**
 
-A peer capable of dynamic role assignment is known as a _Maestro Worker_. 
+A peer capable of dynamic role assignment is known as a _Maestro Worker_. A _client peer_ is a peer that issues requests and reads responses and notifications. A _receiving peer_ is a type of peer that receives requests and notifications and acts upon it. The client peers are: client and exporter. The receiving peers are: agent, inspector, reports server, sender and receiver.
 
 ## Data Exchange
 
@@ -168,8 +170,8 @@ The accepted commands are listed below, along with the numeric value that repres
 * PING (10)
 * OK (11)
 * Protocol Error (12)
-* INTERNAL ERROR (13)
-* ABNORMAL DISCONNECT (14)
+* Internal Error (13)
+* Abnormal Disconnect (14)
 * NOTIFY FAIL (15)
 * NOTIFY SUCCESS (16) 
 * GET (17)
@@ -213,7 +215,7 @@ The payload is the data carried by the note as part of its command. The payload 
 
 ### Request
 
-A protocol error request note is invalid and MUST be replied with a protocol error response.
+A protocol error request note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
 ### Response
 
@@ -225,7 +227,7 @@ This note is published by a peer as a response to an invalid or malformed note. 
 
 ### Request
 
-An internal error request note is invalid and MUST be replied with a protocol error response.
+An internal error request note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
 ### Response
 
@@ -241,13 +243,41 @@ The description of the payload fields are:
   * Try Again (1): represents a temporary error condition and the requesting peer should try again after some time.
 * Error message: an arbitrary length string that describes the error condition.
 
+## Note: OK
 
-**Response: MAESTRO_NOTE_OK**
+* Command value: 11
 
-This note is a generic response when the node complies with a request
+### Request
 
-* Value: 11
-* Payload: no.
+An OK request note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+### Response
+
+This note is a generic response when the node complies with a request. It MUST NOT contain a payload.
+
+## Note: Abnormal Disconnect
+
+* Command value: 14
+
+### Request
+
+An abnormal disconnect request note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+### Response
+
+An abnormal disconnect response note is invalid and MUST be replied with a protocol error response  by a receiving peer or MAY be discarded by a client peer.
+
+### Notification
+
+This note MAY be sent by a peer as a notification that its connection was terminated abruptly. When set, it MUST be setup as a MQTT last-will message. The payload of the abnormal disconnect note consists of the following fields: message.
+
+| Message |
+|---------|
+
+The description of the payload fields are: 
+
+* Message: an arbitrary length string that describes the condition.
+
 
 
 ## START WORKER
@@ -456,13 +486,6 @@ This note is sent by the peers as a response to a ```MAESTRO_NOTE_PING``` reques
 
 * Elapsed: the elapsed time, in milliseconds, between the request and receiving it on the peer. 
 
-
-**Response: MAESTRO_NOTE_ABNORMAL_DISCONNECT**
-
-This note is issued by any node as a last-will message.
-
-* Value: 14
-* Payload: no.
 
 
 **Notify: MAESTRO_NOTE_NOTIFY_FAIL**
