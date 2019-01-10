@@ -150,6 +150,16 @@ Type is a short integer that identifies the purpose of the note. It MUST be pres
 
 Obs.: the values in parenthesis represent the numeric value of the type.
 
+
+### Response Type Format
+
+| Id | Name | Body |
+|----|------|------|
+
+* ID: the ID, represented as a UUID, of the node.
+* Name: the name of the node in the format ```test_node_type@FQDN```
+* Body: the response body
+
 ## Command
 
 The command is a long integer that identifies the action to being requested or being replied to. It MUST be present on all notes.
@@ -164,10 +174,10 @@ The accepted commands are listed below, along with the numeric value that repres
 * Stop Test (3)
 * Start Inspector (4)
 * Stop Inspector (5)
-* SET (7)
-* STATS (8)
+* Set (7)
+* Stats (8)
 * HALT (9)
-* PING (10)
+* Ping (10)
 * OK (11)
 * Protocol Error (12)
 * Internal Error (13)
@@ -543,111 +553,126 @@ The receiving peers processing a Stop Agent request MUST respond with a ```OK```
 A stop agent notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
 
----------------------
+## Note: Set
 
+* Command value: 7
 
-**Request: MAESTRO_NOTE_FLUSH**
+### Request
 
-This note is issued by a controller to the any node to request it to flush test data to disk.
-
-* Value: 6
-* Payload: none
-* Response: the peers respond to this note by sending a ```MAESTRO_NOTE_OK``` if the request was
-successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
-
-**Request: MAESTRO_NOTE_SET**
-
-This note is issued by a controller to the any node to set the testing properties.
-
-* Value: 7
-* Payload: yes (described below)
-* Response: the peers respond to this note by sending a ```MAESTRO_NOTE_OK``` if the request was
-successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
-
-**Request: MAESTRO_NOTE_SET Payload**
+This note is sent by a client to the receiving peers to set the testing properties. This note consists of the
+following fields: option and value. Both fields MUST be present on the note.
 
 | Option | Value |
 |--------|-------|
 
-* Option: a long that represents the test option being set.
+
+* Option: a long intenger that represents the test option being set.
 * Value: a string containing the value to be set.
-* Response: the peers respond to this note by sending a ```MAESTRO_NOTE_OK``` if the request was
-successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
 
-The available options, as well as their acceptable values are:
+The available options along with their respective values are:
 
-
-* MAESTRO_NOTE_OPT_SET_BROKER (0): (aka MAESTRO_NOTE_OPT_SET_ENDPOINT) used to set a URL that the
-peers must send that to or receive data from.
+* Endpoint (0): used to set a URL that the peers will use to send that to or receive data from.
     * Value: a string in the format ```protocol://<hostname>/<queue name>```.
-* MAESTRO_NOTE_OPT_SET_DURATION_TYPE (1): sets the duration type and duration of the test.
-    * Value: an integer that represents the number of messages to exchange or properly formatted
-        string representing days, hours, minutes and/or seconds.
+* Duration Type (1): sets the duration type and duration of the test.
+    * Value: it can be either a numeric string that represents the number of messages to exchange or properly formatted string representing days, hours, minutes and/or seconds according to the test duration specification.
         * Example durations: `1d` for 1 day;  `1d1h` for 1 day and 1 hour; `1d1h1m1s` for 1 day,
         1 hour, 1 minute and 1 second.
-* MAESTRO_NOTE_OPT_SET_LOG_LEVEL (2): used to set the log level on the nodes
+* Log level (2): used to set the log level on the nodes. This option is **deprecated** and peers MAY safely ignore it.
     * Value: one of trace, debug, info, warning, error or fatal.
-* MAESTRO_NOTE_OPT_SET_PARALLEL_COUNT (3): sets the number of concurrent connection for the node.
+* Parallel Count (3): sets the number of concurrent connection for the node.
     * Value: an integer up to 65535.
-* MAESTRO_NOTE_OPT_SET_MESSAGE_SIZE (4):
-    * Value: a numeric string that represents a fixed message size or a number prefixed with `~`
-    for a variable message size (5% size variation).
+* Message Size (4):
+    * Value: a numeric string that represents a fixed message size or a number prefixed with `~` for a variable message size (5% size variation).
         * Example: `256` for 256 bytes or `~256` for 256 bytes with a 5% size variation.
-* MAESTRO_NOTE_OPT_SET_THROTTLE (5): sets throttling on on the sender. Do not use. Deprecated feature.
+* Throttle (5): sets throttling on on the sender. This option is **deprecated** and peers MAY safely ignore it.
     * Value: a numeric value representing the number of messages to be sent per connection.
-* MAESTRO_NOTE_OPT_SET_RATE (6): sets the desired target rate for each connection.
+* Rate (6): sets the desired target rate per second for each connection.
     * Value: a number that represents the desired number of messages that each connection should try
-    to send.
-* MAESTRO_NOTE_OPT_FCL (7): sets "fail condition on latency". If the latency ever exceeds this value,
-the test fails.
+    to send per second.
+* FCL (7): sets "fail condition on latency". If the latency ever exceeds this value, the test fails. Receiving peers
+MAY implement different mechanism for evaluating the latency threshold.
     * Value: the maximum acceptable latency.
 
 
-**Request: MAESTRO_NOTE_STATS**
-
-This note is issued by a controller to the any node to request the current performance statistics.
-
-* Value: 8
-* Payload: no.
-* Response: the peers respond to this note by sending a ```MAESTRO_NOTE_STATS``` reply if the requested was
-successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
-
-**Request: MAESTRO_NOTE_PING**
+### Response
 
 
-This note is issued by a controller to the any node to verify which peers are alive in the cluster.
+A set response note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
-* Value: 10
-* Payload: yes.
-* Response: the peers respond to this note by sending a ```MAESTRO_NOTE_PING``` reply if the requested was
-successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
+The receiving peers processing a set request MUST respond with a ```OK``` response note if the request was successful or with a ```Internal Error``` response note if the request failed.
+
+
+### Notification
+
+A set notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+## Note: Stats
+
+* Command value: 8
+
+### Request
+
+This note is issued by a client to the receiving peers to request the current performance statistics. This does not
+carry a payload.
+
+### Response
+
+The receiving peers processing a Stop Agent request MUST respond with a Stats response or with a ```Internal Error``` response note if the request failed. The stats response consists of the following fields:
+
+| Connection count | Role Info | Stats Type | Performance Data |
+|------------------|-----------|------------|------------------|
+
+* Connection Count: an integer containing the number of connections. In previous versions of the protocol it was named Child Count.
+* Role Info: an arbitrary length string containing additional information about the peer (ie.: "Maestro Java version 1.5.2")
+* Stats type: identify the type of statistics being published. This is currently ignored and MUST be set to 0.
+* Perf data: performance data struture.
+
+
+Performance Data Format:
+
+| Timestamp | Count | Rate | Latency |
+|-----------|-------|------|---------|
+
+
+* Timestamp: this is currently ignored and must be set to 0.
+* Count: and integer containing number of messages exchanged since the test has started or 0 if not available.
+* Rate: the combined current rate for all connections at the moment of collection of the statistics or 0 if not available.
+* Latency: a double latency structure containing the mean latency for the interval consisting of the test start time and the current collection time or 0.0 if not available.
+
+### Notification
+
+A stats notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+## Note: Ping
+
+* Command value: 10
+
+### Request
+
+This note is issued by a client to the receiving peers to verify which peers are alive and the latency between the client and each of them. The note consists of the following fields: seconds and microsends.
 
 | Seconds | Microsends |
 |---------|------------|
 
-* Seconds: seconds since epoch in the controller node.
-* Microseconds: microseconds within the second.
+* Seconds: a long integer that represents seconds since epoch in the controller node.
+* Microseconds: a long integer that represents microseconds within the second.
 
-**Responses:**
 
-| Id | Name | Body |
-|----|------|------|
+### Response
 
-* ID: the ID, represented as a UUID, of the node.
-* Name: the name of the node in the format ```test_node_type@FQDN```
-* Body: the response body
+The receiving peers processing a Ping request note MUST respond with a Ping response or with a ```Internal Error``` response note if the request failed. The Ping response consists of the following fields:
 
-**Response: MAESTRO_NOTE_PING**
-
-This note is sent by the peers as a response to a ```MAESTRO_NOTE_PING``` request.
-
-* Value: 10
-* Payload: yes (see below)
 
 | Elapsed |
 |---------|
 
-* Elapsed: the elapsed time, in milliseconds, between the request and receiving it on the peer.
+* Elapsed: a long integer that represents the amount of milliseconds elapsed between the reported time on the ping request and the time of processing the response.
+
+### Notification
+
+A ping notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+
 
 **Request: MAESTRO_NOTE_HALT**
 
@@ -658,43 +683,6 @@ This note is issued by a controller to the any node to request them to stop and 
 * Payload: no.
 * Response: the peers respond to this note by sending a ```MAESTRO_NOTE_OK``` reply if the requested was
 successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
-
-
-
-
-
-
-**Response: MAESTRO_NOTE_STATS**
-
-This note is sent by a node as a response to a ```MAESTRO_NOTE_STATS``` request.
-
-* Value: 8
-* Payload: yes (see below).
-
-
-| Child Count | Role | Role Info | Stats Type | Perf Data |
-|-------------|------|-----------|------------|-----------|
-
-* Child Count: number of connections
-* Role (sender, receiver, inspector)
-* Role Info: additional information about the peer (ie.: "msg-perf-tool C test client")
-* Stats type: identify the type of statistics being published. This is ignored for now (use 0)
-* Perf data (structure, see below)
-
-
-Perf Data Format:
-
-| Timestamp | Count | Rate | Latency |
-|-----------|-------|------|---------|
-
-
-* Timestamp: epoch seconds.microseconds
-* Count: number of messages exchanged
-* Rate: the combined current rate for all connections
-* Latency: latency (when applicable)
-
-Note: unstable interface which may change in the future.
-
 
 
 
