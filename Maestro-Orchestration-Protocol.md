@@ -596,7 +596,6 @@ MAY implement different mechanism for evaluating the latency threshold.
 
 ### Response
 
-
 A set response note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
 The receiving peers processing a set request MUST respond with a ```OK``` response note if the request was successful or with a ```Internal Error``` response note if the request failed.
@@ -673,57 +672,23 @@ The receiving peers processing a Ping request note MUST respond with a Ping resp
 A ping notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
 
+## Note: Halt
 
-**Request: MAESTRO_NOTE_HALT**
+* Command value: 9
 
+### Request:
 
-This note is issued by a controller to the any node to request them to stop and exit cleanly.
+This note is sent by a client to a receiving peer in order to request them to stop running and exit cleanly. This
+note does not carry a payload. A receiving peer MUST stop running and exit upon receiving such request.
 
-* Value: 9
-* Payload: no.
-* Response: the peers respond to this note by sending a ```MAESTRO_NOTE_OK``` reply if the requested was
-successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
-
-
+### Response
 
 
+A set response note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+The receiving peers processing a set request MAY respond with a ```OK``` response note.
 
 
-**Sender Content:**
+### Notification
 
-A sender node must provide:
-* A file named ```senderd-rate.csv.gz``` with the compressed CSV data for the sender.
-* A file named ```test.properties``` with the testing properties
-
-Sample content for the `test.properties`:
-
-```
-brokerUri=amqp://performance.testing.node.com:15000/test.performance.queue
-durationType=time
-duration=300
-parallelCount=16
-messageSize=25
-variableSize=1
-rate=3500
-fcl=500
-```
-
-
-**Receiver Content:**
-
-A receiver node must provide:
-* A file named ```receiverd-rate.csv.gz``` with the compressed CSV data for the sender.
-* A file named ```test.properties``` with the testing properties
-
-Sample content for the `test.properties`:
-
-```
-brokerUri=amqp://performance.testing.node.com:15000/test.performance.queue
-durationType=time
-duration=300
-parallelCount=16
-messageSize=25
-variableSize=1
-rate=3500
-fcl=500
-```
+A halt notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
