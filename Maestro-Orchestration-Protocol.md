@@ -6,7 +6,7 @@ The current version of the protocol is 1.1.0 and is the version used for Maestro
 
 # Establishing the connection
 
-The peers MUST perform an authentication-less connection to a MQTT 3.1.1 compliant message broker. 
+The peers MUST perform an authentication-less connection to a MQTT 3.1.1 compliant message broker.
 
 **Terminology**
 
@@ -18,11 +18,11 @@ The set of Maestro Peers connected to the same Maestro Broker is collectively de
 
 ## Roles
 
-The peers on the testing cluster are further divided according to the kind of activity they will execute during the test. This is defined as their _role_ on the testing cluster. The assignment of roles for the peers can be dynamic or static. 
+The peers on the testing cluster are further divided according to the kind of activity they will execute during the test. This is defined as their _role_ on the testing cluster. The assignment of roles for the peers can be dynamic or static.
 
 ### Static Roles
 
-Peers with static roles perform one and only one type of activity throughout the lifetime of their execution. The static roles are: 
+Peers with static roles perform one and only one type of activity throughout the lifetime of their execution. The static roles are:
 
 * Client
 * Agent
@@ -34,13 +34,13 @@ Peers with static roles perform one and only one type of activity throughout the
 
 ### Dynamic Roles
 
-Peers with dynamic roles can be have their role on the testing cluster determined during the execution of the test. The dynamic roles are: 
+Peers with dynamic roles can be have their role on the testing cluster determined during the execution of the test. The dynamic roles are:
 
 * Other
-* Receiver 
+* Receiver
 * Sender
 
-**Note**:  until the role assignment occurs, a peer with dynamic role allocation capability MUST report its role as 0 (Other). 
+**Note**:  until the role assignment occurs, a peer with dynamic role allocation capability MUST report its role as 0 (Other).
 
 **Terminology**
 
@@ -48,7 +48,7 @@ A peer capable of dynamic role assignment is known as a _Maestro Worker_. A _cli
 
 ## Data Exchange
 
-The data exchange between peers on the testing cluster is performed using a set of predefined topics. The topics to which a peer connects to is determined by their role, name and unique identification generated prior to or at the moment of the connection. 
+The data exchange between peers on the testing cluster is performed using a set of predefined topics. The topics to which a peer connects to is determined by their role, name and unique identification generated prior to or at the moment of the connection.
 
 ### Peer Name
 
@@ -60,7 +60,7 @@ The peer name MAY be used, in part or in full, by the test client as part of the
 
 The unique peer identification (or simply, _peer id_) is cluster-wide unique ID that identifies the peer in the test cluster. The peer ID MUST be unique within the test cluster. The peer ID MUST be static and MUST NOT change during the lifetime of the connection of the peer with the Maestro Broker.
 
-The peer ID MAY be used, in part or in full, by the test client as part of the test orchestration logic. 
+The peer ID MAY be used, in part or in full, by the test client as part of the test orchestration logic.
 
 ## Subscription
 
@@ -68,7 +68,7 @@ Upon successful connection, the peers MUST subscribe to a collection of topics a
 
 ### Client Subscriptions
 
-The a Maestro Client, connecting with the purpose of orchestrating the test execution, MUST subscribe to the following topics: 
+The a Maestro Client, connecting with the purpose of orchestrating the test execution, MUST subscribe to the following topics:
 
 | Topic | Description |
 |-------------|----------------------|
@@ -109,7 +109,7 @@ The a Maestro Client, connecting with the purpose of orchestrating the test exec
 
 ### Dynamic topics
 
-Certain events in the lifetime of a peer can cause a new subscription to required. Subscriptions whose address cannot be determined before the peer connects to the Maestro broker are said to be dynamic. 
+Certain events in the lifetime of a peer can cause a new subscription to required. Subscriptions whose address cannot be determined before the peer connects to the Maestro broker are said to be dynamic.
 
 | Topic | Applicable Roles | Description |
 |-------------|---------|----------------------|
@@ -122,13 +122,13 @@ Certain events in the lifetime of a peer can cause a new subscription to require
 
 ## Basic Details
 
-The Maestro protocol is a binary protocol implemented on top of [msgpack](https://msgpack.org/) API version 1.0. 
-The [MQTT](http://docs.oasis-open.org/mqtt/mqtt/v3.1.1/csprd02/mqtt-v3.1.1-csprd02.html) messaging 
-protocol, version 3.1.1, is used to exchange data between the testing nodes. 
+The Maestro protocol is a binary protocol implemented on top of [msgpack](https://msgpack.org/) API version 1.0.
+The [MQTT](http://docs.oasis-open.org/mqtt/mqtt/v3.1.1/csprd02/mqtt-v3.1.1-csprd02.html) messaging
+protocol, version 3.1.1, is used to exchange data between the testing nodes.
 
 **Terminology**
 
-The messages exchanged between the peers of the testing cluster are called _notes_. 
+The messages exchanged between the peers of the testing cluster are called _notes_.
 
 ## Notes Format
 
@@ -137,9 +137,9 @@ The notes consists of four sections: type, command, correlation information and 
 | Type | Command | Correlation | Payload |
 |------|---------|-------------|---------|
 
-The type, command and correlation information compose the _header_ of the note. The fields composing the header MUST be present on all notes. 
+The type, command and correlation information compose the _header_ of the note. The fields composing the header MUST be present on all notes.
 
-## Type 
+## Type
 
 Type is a short integer that identifies the purpose of the note. It MUST be present on all messages. The values MUST be one of:
 
@@ -148,11 +148,11 @@ Type is a short integer that identifies the purpose of the note. It MUST be pres
 * Notification (2): an asynchronous note published by a peer to notify other peers that a certain event has occurred.
 * Data (3): a note published by a peer to carry data as a response for a request for data.
 
-Obs.: the values in parenthesis represent the numeric value of the type. 
+Obs.: the values in parenthesis represent the numeric value of the type.
 
 ## Command
 
-The command is a long integer that identifies the action to being requested or being replied to. It MUST be present on all notes. 
+The command is a long integer that identifies the action to being requested or being replied to. It MUST be present on all notes.
 
 Some commands are only valid on the context of some note types. Additionally, some commands are only applicable to certain peer roles. The constraints for each command is documented in greater detail further in the specification.
 
@@ -160,10 +160,10 @@ The accepted commands are listed below, along with the numeric value that repres
 
 * Start Worker (0)
 * Stop Worker (1)
-* START TEST (2)
-* STOP TEST (3)
-* START INSPECTOR (4)
-* STOP INSPECTOR (5)
+* Start Test (2)
+* Stop Test (3)
+* Start Inspector (4)
+* Stop Inspector (5)
 * SET (7)
 * STATS (8)
 * HALT (9)
@@ -173,10 +173,10 @@ The accepted commands are listed below, along with the numeric value that repres
 * Internal Error (13)
 * Abnormal Disconnect (14)
 * Notify Fail (15)
-* Notify Success (16) 
+* Notify Success (16)
 * GET (17)
-* START AGENT (18)
-* STOP AGENT (19)
+* Start Agent (18)
+* Stop Agent (19)
 * AGENT SOURCE (21)
 * USER COMMAND 1 (30)
 * LOG (40)
@@ -194,7 +194,7 @@ The following command(s) was(were) used in the past but are not supported in the
 
 When receiving a request for a command that is not supported for the protocol version, a peer MUST reply with an internal error:
 
-## Correlation Information 
+## Correlation Information
 
 The correlation information carries content that allow notes to be correlated to each other. The contents of the correlation information field allow a response to be related to a request. The correlation information consists of two fields: correlation ID and message ID.
 
@@ -202,7 +202,7 @@ The correlation information carries content that allow notes to be correlated to
 | Correlation ID | Message Id |
 |----------------|------------|
 
-* Correlation ID: an arbitrary length, randomly generated, string. Typically, this SHOULD be the string representation a randomly generated [https://tools.ietf.org/html/rfc4122](UUID). 
+* Correlation ID: an arbitrary length, randomly generated, string. Typically, this SHOULD be the string representation a randomly generated [https://tools.ietf.org/html/rfc4122](UUID).
 * Message ID: This field is reserved for future use and implementations of the current protocol MUST NOT consider it when correlating messages. The field MUST be present on the notes and implementations of the current protocol version MAY use any string value for this field.
 
 ## Payload
@@ -220,7 +220,7 @@ The test data type is used on some of the notes to carry test-specific informati
 
 * Test number: carries the test number requested by a client and/or the test number associated with the note carrying the test data. The values are either: an arbitrary integer equal to or greater than zero for an specific test number; -1 to use, represent or refer to the next available test number or ID; or -2 to reuse, represent or refer to the last recorded test.
 * Test iteration: carries the test iteration requested by a client and/or the test iteration associated with the note carrying the test data. The values are either: an arbitrary integer equal to or greater than zero for an specific test iteration; -1 to use, represent or refer to the next available test iteration or ID; or -2 to reuse, represent or refer to the last recorded test iteration.
-* Test name: carries an arbitrary length string that names the test. 
+* Test name: carries an arbitrary length string that names the test.
 * Test script name: carries an arbitrary length string that matches the test script being run.
 * Test details: a test detail data type.
 
@@ -261,9 +261,9 @@ This note is published by a peer as a response to when failing to comply with a 
 | Error Code | Error Message |
 |------------|---------------|
 
-The description of the payload fields are: 
+The description of the payload fields are:
 
-* Error code: a integer value representing the error code. Accepted values are: 
+* Error code: a integer value representing the error code. Accepted values are:
   * Unspecified (0): represents an unspecified error condition.
   * Try Again (1): represents a temporary error condition and the requesting peer should try again after some time.
 * Error message: an arbitrary length string that describes the error condition.
@@ -299,7 +299,7 @@ This note MAY be sent by a peer as a notification that its connection was termin
 | Message |
 |---------|
 
-The description of the payload fields are: 
+The description of the payload fields are:
 
 * Message: an arbitrary length string that describes the condition.
 
@@ -347,6 +347,64 @@ This note MAY be sent by a peer as a notification that the test terminated succe
 * Test: please refer to the test data type documented previously.
 * Message: an arbitrary length string describing the success condition.
 
+
+## Note: Start Test
+
+* Command value: 2
+
+### Request
+
+This note is sent by a client to the receiving peers to inform that a test is starting. The payload for the request note consists of the following field: test execution info.
+
+| Test Execution Info |
+|---------------------|
+
+The test execution info field consists of the following field: worker name.
+
+| Test | SUT Details |
+|------|-------------|
+
+* Test: please refer to the test data type documented previously.
+* SUT details: an optional structure that MAY carry data related to the Software Under Test instance that is used by the reports server to display useful information about the test. It consists of the following fields: SUT ID, SUT name, SUT version, SUT JVM version, SUT other info, SUT tags, laboratory name and test tags.
+  * SUT ID: an optional numeric identification for the SUT or -1 if unspecified.
+  * SUT name: an arbitrary length string containing the name of the SUT or an empty string if unspecified.
+  * SUT version: an arbitrary length string containing the version of the SUT or an empty string if unspecified.
+  * SUT JVM version: an arbitrary length string containing the JVM version used by the SUT or an empty string if unspecified.
+  * SUT other info: an arbitrary length string containing additional information about the SUT or an empty string if unspecified.
+  * SUT tags: a comma-separated list of strings of arbitrary length used as a tag for the SUT (ie.: tag1,tag2,tag3,etc)
+  * Laboratory name: an arbitrary length string containing additional information about the location where the test is being run.
+  * Test tags: a comma-separated list of strings of arbitrary length used as a tag for the test (ie.: tag1,tag2,tag3,etc)
+
+### Response
+
+A start test response note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+The receiving peers processing a Start Test request MUST respond with a ```OK``` response note if the request was successful or with a ```Internal Error``` response note if the request failed.
+
+### Notification
+
+A Start Test notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+
+## Note: Stop Test
+
+* Command value: 3
+
+**Note**: this note is reserved for future use and MAY be safely ignored at the current protocol version.
+
+### Request
+
+This note is issued by a client to a receiving peer node to inform that a test is stopping. This note does not carry any payload.
+
+### Response
+
+A stop test response note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+
+### Notification
+
+A stop test notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
 ## Note: Start Worker
 
 * Command value: 0
@@ -393,7 +451,6 @@ The receiving peers processing a Stop Worker request MUST respond with a ```OK``
 
 A stop worker notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
-
 ## Note: Start Inspector
 
 * Command value: 4
@@ -428,6 +485,8 @@ A start inspector notification is invalid and MUST be replied with a protocol er
 
 * Command value: 5
 
+**Deprecation warning**: this note is likely to be replaced by Stop Worker in future versions of the protocol.
+
 ### Request
 
 This note is issued by a client to a receiving peer node to request it to stop introspecting the test target. This note does not carry any payload.
@@ -441,6 +500,50 @@ The receiving peers processing a Stop Inspector request MUST respond with a ```O
 ### Notification
 
 A stop inspector notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+
+## Note: Start Agent
+
+* Command value: 18
+
+**Deprecation warning**: this note is likely to be replaced by Start Worker in future versions of the protocol.
+
+### Request
+
+This note is sent by a client to an agent peer to request it to start running. This note does not carry a payload.
+
+### Response
+
+A start agent response note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+The receiving peers processing a Start Agent request MUST respond with a ```OK``` response note if the request was successful or with a ```Internal Error``` response note if the request failed.
+
+### Notification
+
+A start agent notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+## Note: Stop Agent
+
+* Command value: 19
+
+**Deprecation warning**: this note is likely to be replaced by Stop Worker in future versions of the protocol.
+
+### Request
+
+This note is issued by a client to an agent peer to request it to stop running. This note does not carry a payload.
+
+### Response
+
+A stop agent response note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+The receiving peers processing a Stop Agent request MUST respond with a ```OK``` response note if the request was successful or with a ```Internal Error``` response note if the request failed.
+
+### Notification
+
+A stop agent notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+
+---------------------
 
 
 **Request: MAESTRO_NOTE_FLUSH**
@@ -466,7 +569,7 @@ successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
 | Option | Value |
 |--------|-------|
 
-* Option: a long that represents the test option being set. 
+* Option: a long that represents the test option being set.
 * Value: a string containing the value to be set.
 * Response: the peers respond to this note by sending a ```MAESTRO_NOTE_OK``` if the request was
 successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
@@ -474,28 +577,28 @@ successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
 The available options, as well as their acceptable values are:
 
 
-* MAESTRO_NOTE_OPT_SET_BROKER (0): (aka MAESTRO_NOTE_OPT_SET_ENDPOINT) used to set a URL that the 
+* MAESTRO_NOTE_OPT_SET_BROKER (0): (aka MAESTRO_NOTE_OPT_SET_ENDPOINT) used to set a URL that the
 peers must send that to or receive data from.
     * Value: a string in the format ```protocol://<hostname>/<queue name>```.
-* MAESTRO_NOTE_OPT_SET_DURATION_TYPE (1): sets the duration type and duration of the test. 
-    * Value: an integer that represents the number of messages to exchange or properly formatted 
+* MAESTRO_NOTE_OPT_SET_DURATION_TYPE (1): sets the duration type and duration of the test.
+    * Value: an integer that represents the number of messages to exchange or properly formatted
         string representing days, hours, minutes and/or seconds.
-        * Example durations: `1d` for 1 day;  `1d1h` for 1 day and 1 hour; `1d1h1m1s` for 1 day, 
+        * Example durations: `1d` for 1 day;  `1d1h` for 1 day and 1 hour; `1d1h1m1s` for 1 day,
         1 hour, 1 minute and 1 second.
 * MAESTRO_NOTE_OPT_SET_LOG_LEVEL (2): used to set the log level on the nodes
     * Value: one of trace, debug, info, warning, error or fatal.
 * MAESTRO_NOTE_OPT_SET_PARALLEL_COUNT (3): sets the number of concurrent connection for the node.
     * Value: an integer up to 65535.
 * MAESTRO_NOTE_OPT_SET_MESSAGE_SIZE (4):
-    * Value: a numeric string that represents a fixed message size or a number prefixed with `~` 
-    for a variable message size (5% size variation). 
-        * Example: `256` for 256 bytes or `~256` for 256 bytes with a 5% size variation.  
-* MAESTRO_NOTE_OPT_SET_THROTTLE (5): sets throttling on on the sender. Do not use. Deprecated feature. 
+    * Value: a numeric string that represents a fixed message size or a number prefixed with `~`
+    for a variable message size (5% size variation).
+        * Example: `256` for 256 bytes or `~256` for 256 bytes with a 5% size variation.
+* MAESTRO_NOTE_OPT_SET_THROTTLE (5): sets throttling on on the sender. Do not use. Deprecated feature.
     * Value: a numeric value representing the number of messages to be sent per connection.
-* MAESTRO_NOTE_OPT_SET_RATE (6): sets the desired target rate for each connection. 
-    * Value: a number that represents the desired number of messages that each connection should try 
-    to send.  
-* MAESTRO_NOTE_OPT_FCL (7): sets "fail condition on latency". If the latency ever exceeds this value, 
+* MAESTRO_NOTE_OPT_SET_RATE (6): sets the desired target rate for each connection.
+    * Value: a number that represents the desired number of messages that each connection should try
+    to send.
+* MAESTRO_NOTE_OPT_FCL (7): sets "fail condition on latency". If the latency ever exceeds this value,
 the test fails.
     * Value: the maximum acceptable latency.
 
@@ -530,7 +633,7 @@ successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
 | Id | Name | Body |
 |----|------|------|
 
-* ID: the ID, represented as a UUID, of the node. 
+* ID: the ID, represented as a UUID, of the node.
 * Name: the name of the node in the format ```test_node_type@FQDN```
 * Body: the response body
 
@@ -544,7 +647,7 @@ This note is sent by the peers as a response to a ```MAESTRO_NOTE_PING``` reques
 | Elapsed |
 |---------|
 
-* Elapsed: the elapsed time, in milliseconds, between the request and receiving it on the peer. 
+* Elapsed: the elapsed time, in milliseconds, between the request and receiving it on the peer.
 
 **Request: MAESTRO_NOTE_HALT**
 
@@ -579,14 +682,14 @@ This note is sent by a node as a response to a ```MAESTRO_NOTE_STATS``` request.
 * Perf data (structure, see below)
 
 
-Perf Data Format: 
+Perf Data Format:
 
 | Timestamp | Count | Rate | Latency |
 |-----------|-------|------|---------|
 
 
 * Timestamp: epoch seconds.microseconds
-* Count: number of messages exchanged 
+* Count: number of messages exchanged
 * Rate: the combined current rate for all connections
 * Latency: latency (when applicable)
 
@@ -597,36 +700,10 @@ Note: unstable interface which may change in the future.
 
 
 
- 
-Maestro Topics
-----
-
-The following topics are used for message and notification exchanges:
-
-* /mpt/daemon: the topic used to publish messages for all daemons.
-* /mpt/notifications: the topic used to publish notification messages.
-* /mpt/maestro: the topic where responses are published.
-* /mpt/daemon/sender: the topic used to publish messages for all sender daemons.
-* /mpt/daemon/receiver: the topic used to publish messages for all receiver daemons.
-* /mpt/daemon/brokerd: the topic used to publish messages for all broker inspector daemons.
-
-
-Maestro Data Server:
-----
-
-A simple HTTP server that provides access to the logs of the nodes. It must run on port 8000 
-on the testing node.
-
-Must provide the following content:
-
-* A directory or link named `last`, containing the data from the last test.
-* A directory or link named `lastSuccessful`, containing the data from the last successful test
-* A directory or link namedf `lastFailed`, containing the data from the last failed test. 
-
 
 **Sender Content:**
 
-A sender node must provide: 
+A sender node must provide:
 * A file named ```senderd-rate.csv.gz``` with the compressed CSV data for the sender.
 * A file named ```test.properties``` with the testing properties
 
@@ -646,7 +723,7 @@ fcl=500
 
 **Receiver Content:**
 
-A receiver node must provide: 
+A receiver node must provide:
 * A file named ```receiverd-rate.csv.gz``` with the compressed CSV data for the sender.
 * A file named ```test.properties``` with the testing properties
 
