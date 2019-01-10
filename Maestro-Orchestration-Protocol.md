@@ -347,14 +347,33 @@ This note MAY be sent by a peer as a notification that the test terminated succe
 * Test: please refer to the test data type documented previously.
 * Message: an arbitrary length string describing the success condition.
 
-## START WORKER
+## Note: Start Worker
 
-This note is issued by a peer to request it to start receiving data. 
+* Command value: 0
 
-* Value: 0
-* Payload: none
-* Response: the peers respond to this note by sending a ```MAESTRO_NOTE_OK``` if the request was
-successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed,
+### Request
+
+This note is sent by a peer to request it to start the sending or receiving data. The payload for the request note consists of the following field: start worker options.
+
+| Options |
+|---------|
+
+The options field consists of the following field: worker name.
+
+| Worker Name |
+|-------------|
+
+* Worker name: contains the name of the worker that will conduct the test execution generating the synthetic load on the test target. Currently, the following values are supported by Maestro Java: `JmsSender`and `JmsReceiver`. Respectively, they are used to instantiate and start a JMS sender or a JMS receiver.
+
+### Response
+
+A start worker response note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+The receiving peers processing a Start Worker request MUST respond with a ```OK``` response note if the request was successful or with a ```Internal Error``` response note if the request failed.
+
+### Notification
+
+A start worker notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
 
 **Request: MAESTRO_NOTE_STOP_RECEIVER**
