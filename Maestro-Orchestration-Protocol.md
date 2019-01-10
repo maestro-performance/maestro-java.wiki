@@ -683,7 +683,6 @@ note does not carry a payload. A receiving peer MUST stop running and exit upon 
 
 ### Response
 
-
 A set response note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
 The receiving peers processing a set request MAY respond with a ```OK``` response note.
@@ -692,3 +691,115 @@ The receiving peers processing a set request MAY respond with a ```OK``` respons
 ### Notification
 
 A halt notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+## Note: Get
+
+* Command value: 17
+
+### Request
+
+### Response
+
+### Notification
+
+
+## Note: Agent Source
+
+* Command value: 21
+
+### Request
+
+### Response
+
+### Notification
+
+## Note: User Command 1
+
+* Command value: 30
+
+### Request
+
+### Response
+
+### Notification
+
+## Note: Log
+
+* Command value: 40
+
+### Request
+
+### Response
+
+### Notification
+
+## Note: Drain
+
+* Command value: 41
+
+### Request
+
+### Response
+
+### Notification
+
+## Note: Notify Drain Complete
+
+* Command value: 42
+
+### Request
+
+### Response
+
+### Notification
+
+## Note: Group Join
+
+* Command value: 50
+
+### Request
+
+### Response
+
+### Notification
+
+## Note: Group Leave
+
+* Command value: 51
+
+### Request
+
+### Response
+
+### Notification
+
+## Note: Role Assign
+
+* Command value: 60
+
+### Request
+
+### Response
+
+### Notification
+
+## Note: Role Unassign
+
+* Command value: 61
+
+### Request
+
+### Response
+
+### Notification
+
+## Note: Notify Test Started
+
+* Command value: 70
+
+### Request
+
+### Response
+
+### Notification
+
