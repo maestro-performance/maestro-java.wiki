@@ -158,8 +158,8 @@ Some commands are only valid on the context of some note types. Additionally, so
 
 The accepted commands are listed below, along with the numeric value that represent them:
 
-* START WORKER (0)
-* STOP WORKER (1)
+* Start Worker (0)
+* Stop Worker (1)
 * START TEST (2)
 * STOP TEST (3)
 * START INSPECTOR (4)
@@ -353,7 +353,7 @@ This note MAY be sent by a peer as a notification that the test terminated succe
 
 ### Request
 
-This note is sent by a peer to request it to start the sending or receiving data. The payload for the request note consists of the following field: start worker options.
+This note is sent by a client to request it to start the sending or receiving data. The payload for the request note consists of the following field: start worker options.
 
 | Options |
 |---------|
@@ -375,54 +375,72 @@ The receiving peers processing a Start Worker request MUST respond with a ```OK`
 
 A start worker notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
+## Note: Stop Worker
 
-**Request: MAESTRO_NOTE_STOP_RECEIVER**
+* Command value: 1
 
-This note is issued by a controller to the receiver node to request it to stop receiving data. 
+### Request
 
-* Value: 1
-* Payload: none
-* Response: the peers respond to this note by sending a ```MAESTRO_NOTE_OK``` if the request was
-successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
+This note is issued by a client to a receiving peer node to request it to stop sending or receiving data. This note does not carry any payload.
 
-**Request: MAESTRO_NOTE_START_SENDER**
+### Response
 
-This note is issued by a controller to the sender node to request it to start sending data. 
+A stop worker response note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
-* Value: 2
-* Payload: none
-* Response: the peers respond to this note by sending a ```MAESTRO_NOTE_OK``` if the request was
-successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
+The receiving peers processing a Stop Worker request MUST respond with a ```OK``` response note if the request was successful or with a ```Internal Error``` response note if the request failed.
 
-**Request: MAESTRO_NOTE_STOP_SENDER**
+### Notification
 
-This note is issued by a controller to the sender node to request it to stop sending data.
-
-* Value: 2
-* Payload: none
-* Response: the peers respond to this note by sending a ```MAESTRO_NOTE_OK``` if the request was
-successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
+A stop worker notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
 
-**Request: MAESTRO_NOTE_START_INSPECTOR**
+## Note: Start Inspector
 
-This note is issued by a controller to the inspector node to request it to start inspecting 
-the SUT.
+* Command value: 4
 
-* Value: 4
-* Payload: none
-* Response: the peers respond to this note by sending a ```MAESTRO_NOTE_OK``` if the request was
-successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
+**Deprecation warning**: this note is likely to be replaced by Start Worker in future versions of the protocol.
 
+### Request
 
-**Request: MAESTRO_NOTE_STOP_INSPECTOR**
+This note is sent by a client to a inspector to request it to start the introspecting the instance under test. The payload for the request note consists of the following field: start inspector options.
 
-This note is issued by a controller to the inspector node to request it to inspecting the SUT.
+| Options |
+|---------|
 
-* Value: 5
-* Payload: none
-* Response: the peers respond to this note by sending a ```MAESTRO_NOTE_OK``` if the request was
-successful or ```MAESTRO_NOTE_INTERNAL_ERROR``` if the request failed.
+The options field consists of the following field: inspector name.
+
+| Inspector Name |
+|-------------|
+
+* Worker name: contains the name of the inspector that will conduct the introspection on the test target. Currently, the following values are supported by Maestro Java: `InterconnectInspector`and `ArtemisInspector`. Respectively, they are used to instantiate and start a inspector for the QPid Dispatch Router (or Red Hat AMQ Interconnect) or a inspector for Apache Artemis.
+
+### Response
+
+A start inspector response note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+The receiving peers processing a Start Inspector request MUST respond with a ```OK``` response note if the request was successful or with a ```Internal Error``` response note if the request failed.
+
+### Notification
+
+A start inspector notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+## Note: Stop Inspector
+
+* Command value: 5
+
+### Request
+
+This note is issued by a client to a receiving peer node to request it to stop introspecting the test target. This note does not carry any payload.
+
+### Response
+
+A stop inspector response note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+The receiving peers processing a Stop Inspector request MUST respond with a ```OK``` response note if the request was successful or with a ```Internal Error``` response note if the request failed.
+
+### Notification
+
+A stop inspector notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
 
 **Request: MAESTRO_NOTE_FLUSH**
