@@ -687,7 +687,6 @@ A set response note is invalid and MUST be replied with a protocol error respons
 
 The receiving peers processing a set request MAY respond with a ```OK``` response note.
 
-
 ### Notification
 
 A halt notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
@@ -698,10 +697,11 @@ A halt notification is invalid and MUST be replied with a protocol error respons
 
 ### Request
 
+This note is sent by a client to a receiving peer in order to request an operational parameter from the peers. This note is currently reserved for future versions of the protocol.
+
 ### Response
 
 ### Notification
-
 
 ## Note: Agent Source
 
@@ -799,7 +799,18 @@ A halt notification is invalid and MUST be replied with a protocol error respons
 
 ### Request
 
+A test started request is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
 ### Response
+
+A test started response is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
 ### Notification
 
+A test started request notification is published by the receiving peers to notify that a test has been started. This note Must be sent by the receiving peer whenever the test workers have started running. This note MAY be ignored by all the receiving peers unless the role of the peer requires it to track the actual moment when the workers have started running (ie.: it MAY be used by a reports server to record test information or by a client peer to control test timeout). This note consists of the following fields: test and message.
+
+| Test | Message |
+|------|---------|
+
+* Test: please refer to the test data type documented previously.
+* Message: an arbitrary length string describing the failure condition and that could be used to convey the reason the test failed.
