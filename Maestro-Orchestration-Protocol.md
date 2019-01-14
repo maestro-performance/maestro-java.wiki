@@ -659,8 +659,7 @@ This note is issued by a client to the receiving peers to verify which peers are
 
 ### Response
 
-The receiving peers processing a Ping request note MUST respond with a Ping response or with a ```Internal Error``` response note if the request failed. The Ping response consists of the following fields:
-
+The receiving peers processing a Ping request note MUST respond with a Ping response or with a ```Internal Error``` response note if the request failed. The Ping response consists of the following fields: elapsed
 
 | Elapsed |
 |---------|
@@ -697,17 +696,41 @@ A halt notification is invalid and MUST be replied with a protocol error respons
 
 ### Request
 
-This note is sent by a client to a receiving peer in order to request an operational parameter from the peers. This note is currently reserved for future versions of the protocol.
+This note is sent by a client to a receiving peer in order to request an operational parameter from the peers. In previous version of the protocol this note was used to query the address of the data server. Since the data server is deprecated, this note is currently unused and reserved for future versions of the protocol. The note consists of the following fields: option.
+
+| Option  |
+|---------|
+
+* option: this is a long integer that contains the option number.The following options are/were available:
+   * Data server (1): deprecated option to query for the address of the data server.
 
 ### Response
 
+The receiving peers processing a Get request note MUST respond with a Get response or with a ```Internal Error``` response note if the request failed. The Get response consists of the following fields: option and value.
+
+| Option | Value |
+|--------|-------|
+
+* option: this is a long integer that contains the option number as described in the Get request specification.
+* value: this String field contains the value associated with the requested option.
+
 ### Notification
+
+A get notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
 ## Note: Agent Source
 
 * Command value: 21
 
 ### Request
+
+This note is sent by a client to an agent peer in order to request the agent to download the source code for dynamic execution via agent. The code to be downloaded MUST be hosted in a git repository. This note consists of the following fields:  source URL and branch.
+
+| Source URL | Branch |
+|------------|--------|
+
+* Source URL: this string field contains the git URL for the source code to be download
+* Branch: this OPTIONAL string field contains the branch to be used for the source code to be downloaded. It MAY be null. 
 
 ### Response
 
