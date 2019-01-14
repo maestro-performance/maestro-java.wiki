@@ -734,7 +734,13 @@ This note is sent by a client to an agent peer in order to request the agent to 
 
 ### Response
 
+An agent source response note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+The agent peers processing a set request MUST respond with a ```OK``` response note if the request was successful or with a ```Internal Error``` response note if the request failed.
+
 ### Notification
+
+An agent source note notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
 ## Note: User Command 1
 
