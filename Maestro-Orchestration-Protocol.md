@@ -748,7 +748,7 @@ An agent source note notification is invalid and MUST be replied with a protocol
 
 ### Request
 
-This note is sent by a client to an agent peer in order as a void command that can be used by extension scripts at their will. This note consists of the following fields: option and payload.
+This note is sent by a client to an agent peer as a void command that can be used by extension scripts at their will. It has no associated action by peers. It MUST be implemented on the agent peer. It MUST NOT be implemented on other types of peers. This note consists of the following fields: option and payload.
 
 | Option | Payload |
 |--------|---------|
@@ -774,6 +774,18 @@ A user command 1 note notification is invalid and MUST be replied with a protoco
 * Command value: 40
 
 ### Request
+
+This note is sent by a client to the receiving peers in order to request them to send the report files to the reports server. This note consists of the following fields: location type and type name.
+
+| Location Type | Type Name |
+|---------------|-----------|
+
+* location type: a short integer that represents the location type of the reports within the storage location in the peers deployment. It MUST be one of the following values:
+  * Any (0): any location
+  * Last successful (1): represents the storage location for the reports of the last successful test.
+  * Last failed (2): represents the storage location for the reports of the last failed test.
+  * Last (3): represents the storage location for the reports of the last test.
+* Type name: a string that uniquely identifies the location (ie.: path for the reports, an ID that can be used to refer to that location, etc) It MUST be present when using the `any` location type.
 
 ### Response
 
