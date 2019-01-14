@@ -176,7 +176,7 @@ The accepted commands are listed below, along with the numeric value that repres
 * Stop Inspector (5)
 * Set (7)
 * Stats (8)
-* HALT (9)
+* Halt (9)
 * Ping (10)
 * OK (11)
 * Protocol Error (12)
@@ -184,11 +184,11 @@ The accepted commands are listed below, along with the numeric value that repres
 * Abnormal Disconnect (14)
 * Notify Fail (15)
 * Notify Success (16)
-* GET (17)
+* Get (17)
 * Start Agent (18)
 * Stop Agent (19)
-* AGENT SOURCE (21)
-* USER COMMAND 1 (30)
+* Agent Source (21)
+* User Command 1 (30)
 * LOG (40)
 * DRAIN (41)
 * NOTIFY DRAIN COMPLETE(42)
@@ -196,7 +196,7 @@ The accepted commands are listed below, along with the numeric value that repres
 * GROUP LEAVE (51)
 * ROLE ASSIGN (60)
 * ROLE UNASSIGN (61)
-* NOTIFY TEST STARTED (70)
+* Notify Test Started (70)
 
 The following command(s) was(were) used in the past but are not supported in the current version of the protocol:
 
