@@ -748,9 +748,26 @@ An agent source note notification is invalid and MUST be replied with a protocol
 
 ### Request
 
+This note is sent by a client to an agent peer in order as a void command that can be used by extension scripts at their will. This note consists of the following fields: option and payload.
+
+| Option | Payload |
+|--------|---------|
+
+* option: an OPTIONAL integer value passed to the extension scripts.
+* Payload: an OPTIONAL string payload passed to the extension scripts.
+
 ### Response
 
+The receiving peers processing a user command 1 request note MUST respond with a user command 1 response or with a ```Internal Error``` response note if the request failed. The user command 1 response consists of the following fields: status.
+
+| Status |
+|--------|
+
+* status: a string payload containing a status of the execution of the user command 1 request by the extension script. It MUST be present on all responses. It MAY be an empty string if no status can be associated with the execution user command 1 request.
+
 ### Notification
+
+A user command 1 note notification is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
 ## Note: Log
 
