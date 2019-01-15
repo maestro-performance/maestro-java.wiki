@@ -825,7 +825,7 @@ A log notification note is invalid and MUST be replied with a protocol error res
 
 ### Data
 
-Receiving peers processing a log request MUST reply with a log data note or with a ``Internal Error``` response note if the request failed. It consists of the following fields: location type, location type info, name, index, total, size, hash and data. All fields MUST be present on the note.
+Receiving peers processing a log request MUST reply with a log data note or with a ```Internal Error``` response note if the request failed. It consists of the following fields: location type, location type info, name, index, total, size, hash and data. All fields MUST be present on the note.
 
 A log data note carries the report data collected during a test. The note MAY carry either the file as a whole or a part of it (chunk) if the file size is greater than or equal to the maximum chunk size. Clients receiving file chunks can determine the current chunk index or the number of chunks by querying the respective files in the log data note, therefore receiving peers MUST fill these fields correctly.
 
