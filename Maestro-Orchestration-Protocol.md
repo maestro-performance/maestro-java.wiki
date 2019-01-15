@@ -825,20 +825,29 @@ A log notification note is invalid and MUST be replied with a protocol error res
 
 ### Data
 
-Receiving peers processing a log request MUST reply with a log data note or with a ``Internal Error``` response note if the request failed.
+Receiving peers processing a log request MUST reply with a log data note or with a ``Internal Error``` response note if the request failed. It consists of the following fields: location type, location type info, name, index, total, size, hash and data. All fields MUST be present on the note.
 
-A log data note carries the report data collected during a test and consists of the following fields: location type, location type info, name, index, total, size, hash and data. All fields MUST be present on the note.
+A log data note carries the report data collected during a test. The note MAY carry either the file as a whole or a part of it (chunk) if the file size is greater than or equal to the maximum chunk size. Clients receiving file chunks can determine the current chunk index or the number of chunks by querying the respective files in the log data note, therefore receiving peers MUST fill these fields correctly.
 
-| Location Type | Location Type Info | Name | Index | Total | Size | Hash | Data |
-|---------------|--------------------|------|-------|-------|------|------|------|
+| Location Type | Location Type Info | Name | Chunk Index | Total Chunks | Size | Hash | Data |
+|---------------|--------------------|------|-------------|--------------|------|------|------|
 
 * location type: a short integer that represents the location type of the reports within the storage location in the peers deployment as described in the log request.
 * location type info: a structure containing information about the location. It consists of the following fields: count and index.
+* Name: the file name.
+* Chunk index: the chunk index.
+* Total chunks: the total number of chunks.
+* Size: the size of the chunk or the file size if smaller than the maximum chunk size
+* Hash: the SHA-1 hash for the file.
+* Data: the file or a part of the file if the total file size is greater than the maximum chunk size.
+
+**Location Type Info**
 
 | Count | Index |
 |-------|-------|
 
-* Count: 
+* Count: it contains the number of files within the location (ie.: the number of files in the directory). 
+* Index: 
 
 ## Note: Drain
 
