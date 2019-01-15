@@ -847,7 +847,7 @@ A log data note carries the report data collected during a test. The note MAY ca
 |-------|-------|
 
 * Count: it contains the number of files within the location (ie.: the number of files in the directory). 
-* Index: 
+* Index: the current file index within the location.
 
 ## Note: Drain
 
