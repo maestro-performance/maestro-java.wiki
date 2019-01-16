@@ -505,9 +505,9 @@ This note is sent by a client to a inspector to request it to start the introspe
 The options field consists of the following field: inspector name.
 
 | Inspector Name |
-|-------------|
+|----------------|
 
-* Worker name: contains the name of the inspector that will conduct the introspection on the test target. Currently, the following values are supported by Maestro Java: `InterconnectInspector`and `ArtemisInspector`. Respectively, they are used to instantiate and start a inspector for the QPid Dispatch Router (or Red Hat AMQ Interconnect) or a inspector for Apache Artemis.
+* Inspector name: contains the name of the inspector that will conduct the introspection on the test target. Currently, the following values are supported by Maestro Java: `InterconnectInspector`and `ArtemisInspector`. Respectively, they are used to instantiate and start a inspector for the QPid Dispatch Router (or Red Hat AMQ Interconnect) or a inspector for Apache Artemis.
 
 ### Response
 
@@ -712,7 +712,7 @@ note does not carry a payload. A receiving peer MUST stop running and exit upon 
 
 A halt response note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
-The receiving peers processing a set request MAY respond with a ```OK``` response note.
+The receiving peers processing a halt request MAY respond with a ```OK``` response note.
 
 ### Notification
 
@@ -855,9 +855,26 @@ A log data note carries the report data collected during a test. The note MAY ca
 
 ### Request
 
+This note is sent by a client to a receiver in order to request it to drain a queue. This note consists of the following fields: duration, endpoint (url), parallel count, worker name. This note is considered EXPERIMENTAL at the current protocol version and MAY be ignored by receiver peers.
+
+| Duration | Endpoint | Parallel Count | Worker Name |
+|----------|----------|----------------|-------------|
+
+* Duration: the duration type and duration of the test. It can be either a numeric string that represents the number of messages to exchange or properly formatted string representing days, hours, minutes and/or seconds according to the test duration specification.
+  * Example durations: `1d` for 1 day;  `1d1h` for 1 day and 1 hour; `1d1h1m1s` for 1 day, 1 hour, 1 minute and 1 second.
+* Endpoint (0): used to set a URL that the peers will use to send that to or receive data from. It is a string in the format ```protocol://<hostname>/<queue name>```.
+* Parallel Count (3): the number of concurrent connection for the node. It can be an integer up to 65535.
+* Worker name: contains the name of the worker that will conduct the drain execution on the test target. Currently, the following value is supported by Maestro Java: `JmsReceiver`. It is used to instantiate and start a JMS receiver.
+
 ### Response
 
+A drain response note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+The receiving peers processing a drain request MUST respond with a ```OK``` response note if the request was successful or with a ```Internal Error``` response note if the request failed. Upon drain completion, the receiving peers must publish a ```Notify Drain Complete``` note to the notifications topic.
+
 ### Notification
+
+A drain notification note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
 ## Note: Notify Drain Complete
 
@@ -865,9 +882,21 @@ A log data note carries the report data collected during a test. The note MAY ca
 
 ### Request
 
+A notify drain complete request note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
 ### Response
 
+A notify drain complete response note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
 ### Notification
+
+This note MAY be sent by a receiver upon completing the draining the queues on the SUT, by request or automatically. The payload of the notify success note consists of the following fields: successful and message. 
+
+| Successful | Message |
+|------------|---------|
+
+* Successful: a boolean flag indicating whether the drain completed successfully or not.
+* Message: an arbitrary length string describing the success condition.
 
 ## Note: Group Join
 
@@ -875,9 +904,15 @@ A log data note carries the report data collected during a test. The note MAY ca
 
 ### Request
 
+Reserved for future use. MAY be safely ignored by the current protocol version.
+
 ### Response
 
+Reserved for future use. MAY be safely ignored by the current protocol version.
+
 ### Notification
+
+Reserved for future use. MAY be safely ignored by the current protocol version.
 
 ## Note: Group Leave
 
@@ -885,9 +920,15 @@ A log data note carries the report data collected during a test. The note MAY ca
 
 ### Request
 
+Reserved for future use. MAY be safely ignored by the current protocol version.
+
 ### Response
 
+Reserved for future use. MAY be safely ignored by the current protocol version.
+
 ### Notification
+
+Reserved for future use. MAY be safely ignored by the current protocol version.
 
 ## Note: Role Assign
 
