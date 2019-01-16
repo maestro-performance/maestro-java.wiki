@@ -118,6 +118,11 @@ Certain events in the lifetime of a peer can cause a new subscription to require
 | `/mpt/peer/by-role/${role}` | Sender or Receiver | transient subscription for Workers peers upon role assignment |
 | `/mpt/peer/by-group/${group}` | All | transient subscription for Workers peers upon group assignment (reserved for future protocol versions |
 
+### Publication Rules
+
+Notes MAY be published to any topic at the discretion of the client, according to the intention of the test. Receiving peers MUST publish the replies to `/mpt/maestro`, notifications to `/tmp/notifications` and logs to `/mpt/logs` unless specified otherwise by the documentation.
+
+
 # Maestro Protocol
 
 ## Basic Details
