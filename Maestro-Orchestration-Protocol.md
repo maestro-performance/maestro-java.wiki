@@ -966,9 +966,17 @@ A role assign notification note is invalid and MUST be replied with a protocol e
 
 ### Request
 
+This note is sent by a client to a worker in order to clear the assignment of a dynamic role to it. It carries no payload.
+
 ### Response
 
+A role unassign response note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
+
+The receiving peers processing a role assign request MUST respond with a ```OK``` response note if the request was successful or with a ```Internal Error``` response note if the request failed.
+
 ### Notification
+
+A role assign notification note is invalid and MUST be replied with a protocol error response by a receiving peer or MAY be discarded by a client peer.
 
 ## Note: Notify Test Started
 
