@@ -42,31 +42,58 @@ The header contains metadata related to the file format and contents. It consist
 * Maestro Version: an integer containing the Maestro version used to create the file. The number should be the version string stripped of non-numeric chars. For example, 1.5.0-SNAPSHOT becomes 150, 1.5.1 becomes 151, and so on.
 * Role: the numeric peer role code as an integer as documented in the Maestro Orchestration Protocol.
 
+### Records
+
+The records section of the file consists of one or more records. A single record consists of the following fields:  metadata, count and timestamp.
+
+
+| Metadata | Count | Timestamp |
+|----------|-------|-----------|
+
+* Metadata: record metadata. Currently reserved for the future. It should be 0 by default for the current version. It it an integer.
+* Count: a long integer containing the number of messages exchanged within 1 second.
+* Timestamp: a long integer containing the time of collection, with microseconds precision.
+
+## Test Properties File
+
+Contain the test properties as setup by a client.
 
 Sample content for the `test.properties`:
 
 ```
-brokerUri=amqp://performance.testing.node.com:15000/test.performance.queue
-durationType=time
-duration=300
-parallelCount=16
-messageSize=25
-variableSize=1
-rate=3500
-fcl=500
+#maestro-plotter
+#Tue Jan 15 12:31:52 UTC 2019
+fcl=0
+parallelCount=1
+apiName=JMS
+duration=1000000
+limitDestinations=1
+durationType=count
+rate=0
+variableSize=false
+apiVersion=1.1
+brokerUri=tcp\://sut\:61616/test.performance.queue?protocol\=OPENWIRE&durable\=true&limitDestinations\=1
+messageSize=100
+protocol=OPENWIRE
 ```
 
+## System Properties File
 
-
-Sample content for the `test.properties`:
+Contain the system properties of the peer running the test. Sample:
 
 ```
-brokerUri=amqp://performance.testing.node.com:15000/test.performance.queue
-durationType=time
-duration=300
-parallelCount=16
-messageSize=25
-variableSize=1
-rate=3500
-fcl=500
+#maestro-plotter
+#Tue Jan 15 12:31:52 UTC 2019
+workerJvmVersion=25.191-b12
+workerOperatingSystemName=Linux
+workerOperatingSystemCpuCount=1
+workerOperatingSystemVersion=3.10.0-957.el7.x86_64
+workerOperatingSystemMemory=4026138624
+workerJvmName=OpenJDK 64-Bit Server VM
+workerOperatingSystemArch=amd64
+workerJvmJavaHome=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.191.b12-1.el7_6.x86_64/jre
+workerJvmJavaVersion=1.8.0_191
 ```
+
+## HDR Latency File
+
