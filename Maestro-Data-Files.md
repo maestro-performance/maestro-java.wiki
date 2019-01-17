@@ -1,8 +1,30 @@
-**Sender Content:**
+# Data Files
 
-A sender node must provide:
-* A file named ```senderd-rate.csv.gz``` with the compressed CSV data for the sender.
-* A file named ```test.properties``` with the testing properties
+## Sender
+
+A sender peer must write the following report files:
+* A file named ```sender.dat```, in the Maestro Binary Rate Format, with the rate recorded during the test.
+* A file named ```test.properties``` with the testing properties.
+* A file named ```system.properties``` with the system properties.
+
+## Receiver
+
+A receiver peer must write the following report files:
+
+* A file named ```receiver.dat```, in the Maestro Binary Rate Format, with the rate recorded during the test.
+* A file named ```test.properties``` with the testing properties.
+* A file named ```system.properties``` with the system properties.
+* A file named ```receiverd-latency.hdr``` with the latency distribution recorded during the test.
+
+### Inspector and Agent
+
+Other types of peers may provide files in any format suitable for the operation they perform. Ideally, they should provide conversion tools to make them accessible via the reports server.
+
+# File Formats
+
+## Maestro Binary Rate Format
+
+
 
 Sample content for the `test.properties`:
 
@@ -18,11 +40,6 @@ fcl=500
 ```
 
 
-**Receiver Content:**
-
-A receiver node must provide:
-* A file named ```receiverd-rate.csv.gz``` with the compressed CSV data for the sender.
-* A file named ```test.properties``` with the testing properties
 
 Sample content for the `test.properties`:
 
