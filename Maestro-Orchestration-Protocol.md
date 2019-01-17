@@ -606,7 +606,7 @@ following fields: option and value. Both fields MUST be present on the note.
 |--------|-------|
 
 
-* Option: a long intenger that represents the test option being set.
+* Option: a long integer that represents the test option being set.
 * Value: a string containing the value to be set.
 
 The available options along with their respective values are:
